@@ -38,12 +38,12 @@ var DATA = {
      sin romper nada.
   --------------------------------------------------------------------------- */
   fotos: {
-    hero: "https://picsum.photos/seed/estilonavaja-hero/920/1080",
-    servicios: "https://picsum.photos/seed/estilonavaja-serv/720/880",
+    hero: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=920&h=1080&fit=crop&q=80&auto=format",
+    servicios: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=720&h=880&fit=crop&q=80&auto=format",
     sucursales: {
-      centro: "https://picsum.photos/seed/estilonavaja-centro/640/440",
-      norte:  "https://picsum.photos/seed/estilonavaja-norte/640/440",
-      oeste:  "https://picsum.photos/seed/estilonavaja-oeste/640/440"
+      centro: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=640&h=440&fit=crop&q=80&auto=format",
+      norte:  "https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=640&h=440&fit=crop&q=80&auto=format",
+      oeste:  "https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=640&h=440&fit=crop&q=80&auto=format"
     }
   },
 
