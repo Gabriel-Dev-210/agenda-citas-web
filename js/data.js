@@ -41,9 +41,9 @@ var DATA = {
     hero: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=920&h=1080&fit=crop&q=80&auto=format",
     servicios: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=720&h=880&fit=crop&q=80&auto=format",
     sucursales: {
-      centro: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=640&h=440&fit=crop&q=80&auto=format",
+      centro: "https://images.pexels.com/photos/18702143/pexels-photo-18702143.jpeg?auto=compress&cs=tinysrgb&w=640&h=440&fit=crop",
       norte:  "https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=640&h=440&fit=crop&q=80&auto=format",
-      oeste:  "https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=640&h=440&fit=crop&q=80&auto=format"
+      oeste:  "https://images.pexels.com/photos/9992819/pexels-photo-9992819.jpeg?auto=compress&cs=tinysrgb&w=640&h=440&fit=crop"
     }
   },
 
