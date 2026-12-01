@@ -1,379 +1,115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1B3B2B" />
-    <meta
-      name="description"
-      content="Reservá tu corte, barba o combo en Estilo & Navaja. Elegí sucursal, fecha y horario en segundos y confirmá por WhatsApp."
-    />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <title>Estilo &amp; Navaja — Barbería | Agenda tu cita</title>
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- ================= NAVBAR ================= -->
-    <header class="navbar" id="navbar">
-      <div class="container navbar__inner">
-        <a class="brand" href="#inicio">
-          <span class="brand__mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-          </span>
-          <span class="brand__text">
-            <strong data-bind="brand.name"></strong>
-            <small data-bind="brand.taglineSmall"></small>
-          </span>
-        </a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estilo &amp; Navaja · Agenda tu cita</title>
+  <meta name="description" content="Agenda tu cita en Estilo &amp; Navaja barbería. Elige sucursal, fecha y horario, y confirma por WhatsApp. Sin registro ni costo.">
 
-        <nav class="navbar__links" id="nav-links" aria-label="Secciones">
-          <a href="#servicios">Servicios</a>
-          <a href="#sucursales">Sucursales</a>
-          <a href="#reserva">Reserva</a>
-          <button class="btn btn--primary btn--sm navbar__cta-mobile" type="button" data-action="book">
-            Agendar cita
-          </button>
+  <!-- Favicon (ruta relativa: funciona en subrutas de Cloudflare/GitHub Pages) -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Tipografías: Fraunces (serif editorial) + Plus Jakarta Sans (sans), con font-display swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- ============ CABECERA DEL SITIO ============ -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="./index.html" aria-label="Estilo &amp; Navaja, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30" focusable="false" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#1B3B2B"/>
+            <g fill="none" stroke="#C58B2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="20" cy="45" r="6"/>
+              <circle cx="20" cy="29" r="6"/>
+              <path d="M25.2 25.2 47 8"/>
+              <path d="M25.2 41 L47 25"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Estilo &amp; Navaja</span>
+          <span class="brand__tag">Barbería · Citas en línea</span>
+        </span>
+      </a>
+      <p class="site-header__note">Reserva en menos de 2 minutos</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ============ SECCIÓN DE RESERVA ============ -->
+    <section class="booking" aria-labelledby="booking-title">
+
+      <!-- Encabezado centrado -->
+      <div class="booking__head">
+        <h1 class="booking__title" id="booking-title">Agenda tu cita</h1>
+        <p class="booking__subtitle" id="booking-subtitle">
+          Elige sucursal, día y horario. Confirmamos por WhatsApp al instante.
+        </p>
+        <ul class="pills" aria-label="Información del proceso">
+          <li class="pill pill--info">
+            <svg class="pill__icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
+              <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1 4a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0V6Zm1 9a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" fill="currentColor"/>
+            </svg>
+            Validación de datos en el navegador
+          </li>
+          <li class="pill pill--gold">
+            <svg class="pill__icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
+              <path d="M10 1.6 12 7l5.6.3-4.4 3.6 1.5 5.5L10 13.2l-4.7 3.2 1.5-5.5L2.4 7.3 8 7l2-5.4Z" fill="currentColor"/>
+            </svg>
+            Sin registro ni costo · Envía por WhatsApp
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <!-- Stepper: lo pinta js/app.js -->
+        <nav class="stepper-wrap" aria-label="Pasos de la reserva">
+          <ol class="stepper" id="stepper"></ol>
+          <div class="stepper-progress" aria-hidden="true">
+            <div class="stepper-progress__fill" id="stepper-progress-fill"></div>
+          </div>
         </nav>
 
-        <div class="navbar__actions">
-          <button class="btn btn--primary btn--sm navbar__cta" type="button" data-action="book">
-            Agendar cita
+        <!-- Chips de resumen rápido: lo pinta js/app.js -->
+        <div class="chips" id="chips" aria-live="polite" aria-label="Selección actual"></div>
+
+        <!-- ====== PASO 1: SUCURSAL ====== -->
+        <section class="step" id="step-1" hidden aria-labelledby="step-1-title"></section>
+
+        <!-- ====== PASO 2: FECHA (CALENDARIO) ====== -->
+        <section class="step" id="step-2" hidden aria-labelledby="step-2-title"></section>
+
+        <!-- ====== PASO 3: HORARIO ====== -->
+        <section class="step" id="step-3" hidden aria-labelledby="step-3-title"></section>
+
+        <!-- ====== PASO 4: DATOS + RESUMEN ====== -->
+        <section class="step" id="step-4" hidden aria-labelledby="step-4-title"></section>
+
+        <!-- ====== BARRA INFERIOR DE NAVEGACIÓN (sticky) ====== -->
+        <div class="navbar" id="navbar">
+          <button type="button" class="btn btn--ghost" id="btn-back">
+            <span aria-hidden="true">&larr;</span> Atrás
           </button>
-          <button class="navbar__toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <!-- ================= HERO ================= -->
-      <section class="hero" id="inicio">
-        <div class="container hero__grid">
-          <div class="hero__copy">
-            <span class="hero__badge">
-              <span class="hero__badge-dot" aria-hidden="true"></span>
-              <span data-bind="texts.heroBadge"></span>
-            </span>
-
-            <span class="eyebrow">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span data-bind="brand.tagline"></span>
-            </span>
-
-            <h1 class="hero__title">Tu corte, <span>tu manera.</span></h1>
-
-            <p class="hero__lead" data-bind="texts.heroLead"></p>
-
-            <div class="hero__actions">
-              <button class="btn btn--primary btn--lg" type="button" data-action="book">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Agendar cita
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </button>
-              <a class="btn btn--outline btn--lg" href="#" data-wa target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                WhatsApp
-              </a>
-            </div>
-
-            <div class="hero__stats" id="hero-stats"></div>
-          </div>
-
-          <div class="hero__visual">
-            <div class="hero__image-card">
-              <img id="hero-img" src="" alt="Barbero profesional trabajando en la barbería" />
-              <div class="hero__rating">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <span data-bind="texts.rating"></span>
-              </div>
-              <div class="hero__image-overlay">
-                <div>
-                  <div class="hero__float-card" id="hero-hours">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span id="hero-hours-text"></span>
-                  </div>
-                  <span class="hero__overlay-kicker" data-bind="texts.overlayKicker"></span>
-                  <p data-bind="texts.overlayLine"></p>
-                </div>
-                <button type="button" data-action="book" aria-label="Reservar tu turno">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SERVICIOS ================= -->
-      <section class="section services" id="servicios">
-        <div class="container services__grid">
-          <div class="services__visual">
-            <img id="services-img" src="" alt="Herramientas de barbería sobre una mesa" />
-            <div class="services__visual-badge">
-              <strong id="services-count">0</strong>
-              <span>servicios<br />para elegir</span>
-            </div>
-            <div class="services__visual-caption">
-              <span class="eyebrow eyebrow--light">NUESTRA FIRMA</span>
-              <p data-bind="texts.servicesCaption"></p>
-            </div>
-          </div>
-
-          <div class="services__content">
-            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> LO QUE HACEMOS</span>
-            <h2 class="section__title">Cada detalle, <span>bien hecho.</span></h2>
-            <p class="section__lead" data-bind="texts.servicesLead"></p>
-            <div class="services__list" id="services-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SUCURSALES ================= -->
-      <section class="section branches" id="sucursales">
-        <div class="container">
-          <div class="section__heading section__heading--center">
-            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> DÓNDE ESTAMOS</span>
-            <h2 class="section__title">Elegí tu <span>sucursal.</span></h2>
-            <p class="section__lead section__lead--center" data-bind="texts.branchesLead"></p>
-          </div>
-          <div class="branches__grid" id="branches-grid"></div>
-        </div>
-      </section>
-
-      <!-- ================= BANNER ================= -->
-      <section class="quick-banner">
-        <div class="container quick-banner__inner">
-          <div>
-            <span class="eyebrow eyebrow--light">AGENDA RÁPIDA</span>
-            <h2 data-bind="texts.bannerTitle"></h2>
-            <p data-bind="texts.bannerText"></p>
-          </div>
-          <button class="btn btn--gold btn--lg" type="button" data-action="book">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Agendar cita
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- ================= RESERVA ================= -->
-      <section class="section booking" id="reserva">
-        <div class="container">
-          <div class="section__heading section__heading--center">
-            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> RESERVA ONLINE</span>
-            <h2 class="section__title">Agenda tu <span>cita.</span></h2>
-            <p class="section__lead section__lead--center" data-bind="texts.bookingLead"></p>
-          </div>
-
-          <div class="booking__shell">
-            <div class="booking__meta">
-              <span class="booking__provider">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                <span data-bind="texts.bookingProvider"></span>
-              </span>
-              <span data-bind="texts.bookingHint"></span>
-            </div>
-
-            <div class="stepper-wrap">
-              <ol class="stepper" id="stepper">
-                <li class="stepper__item" data-step="1">
-                  <button type="button" data-goto="1"><span class="stepper__number">1</span><span class="stepper__label">Sucursal</span></button>
-                </li>
-                <li class="stepper__item" data-step="2">
-                  <button type="button" data-goto="2"><span class="stepper__number">2</span><span class="stepper__label">Servicio y fecha</span></button>
-                </li>
-                <li class="stepper__item" data-step="3">
-                  <button type="button" data-goto="3"><span class="stepper__number">3</span><span class="stepper__label">Horario</span></button>
-                </li>
-                <li class="stepper__item" data-step="4">
-                  <button type="button" data-goto="4"><span class="stepper__number">4</span><span class="stepper__label">Tus datos</span></button>
-                </li>
-              </ol>
-              <div class="stepper-progress" aria-hidden="true">
-                <span class="stepper-progress__fill" id="stepper-fill" style="width: 25%"></span>
-              </div>
-            </div>
-
-            <div class="booking__summary" id="booking-summary" hidden></div>
-
-            <div class="booking__card" id="booking-card">
-              <!-- PASO 1: sucursal -->
-              <section class="step-panel" id="panel-1">
-                <div class="step-panel__head">
-                  <span class="step-badge">PASO 1</span>
-                  <h3>Elegí tu sucursal</h3>
-                  <p data-bind="texts.step1Lead"></p>
-                </div>
-                <div class="branch-picker" id="branch-picker"></div>
-              </section>
-
-              <!-- PASO 2: servicio + fecha -->
-              <section class="step-panel" id="panel-2" hidden>
-                <div class="step-panel__head">
-                  <span class="step-badge">PASO 2</span>
-                  <h3>Servicio y fecha</h3>
-                  <p data-bind="texts.step2Lead"></p>
-                </div>
-                <div class="service-picker" id="service-picker"></div>
-                <div class="calendar">
-                  <div class="field">
-                    <span>Fecha <i aria-hidden="true">*</i></span>
-                    <input type="date" id="input-date" name="date" required />
-                  </div>
-                  <p class="field__hint" id="date-hint">Solo se muestran los días abiertos de la sucursal.</p>
-                </div>
-              </section>
-
-              <!-- PASO 3: horario -->
-              <section class="step-panel" id="panel-3" hidden>
-                <div class="step-panel__head">
-                  <span class="step-badge">PASO 3</span>
-                  <h3>Elegí tu horario</h3>
-                  <p data-bind="texts.step3Lead"></p>
-                </div>
-                <div class="slots">
-                  <div class="slots__group-head">
-                    <span>Horarios disponibles</span>
-                    <small id="slots-branch-hours"></small>
-                  </div>
-                  <div class="field" style="margin-top: 11px">
-                    <span>Hora <i aria-hidden="true">*</i></span>
-                    <select id="input-time" name="time" required>
-                      <option value="">Elegí un horario…</option>
-                    </select>
-                  </div>
-                  <div class="alert alert--error" id="time-alert" hidden></div>
-                </div>
-              </section>
-
-              <!-- PASO 4: datos -->
-              <section class="step-panel" id="panel-4" hidden>
-                <div class="step-panel__head">
-                  <span class="step-badge">PASO 4</span>
-                  <h3>Tus datos</h3>
-                  <p data-bind="texts.step4Lead"></p>
-                </div>
-                <form class="form-grid" id="booking-form" novalidate>
-                  <div class="field">
-                    <span>Nombre <i aria-hidden="true">*</i></span>
-                    <input type="text" id="input-name" name="name" placeholder="Tu nombre" autocomplete="name" required />
-                  </div>
-                  <div class="field">
-                    <span>Teléfono <i aria-hidden="true">*</i></span>
-                    <input type="tel" id="input-phone" name="phone" placeholder="Ej: 829 989 0970" autocomplete="tel" required />
-                  </div>
-                  <div class="field field--full">
-                    <span>Notas <em>(opcional)</em></span>
-                    <textarea id="input-notes" name="notes" placeholder="Algo que debamos saber: corte especial, alergias, etc."></textarea>
-                  </div>
-                  <label class="consent field--full" style="grid-column: 1 / -1">
-                    <input type="checkbox" id="input-consent" required />
-                    <span class="consent__box" aria-hidden="true"></span>
-                    <span data-bind="texts.consent"></span>
-                  </label>
-                  <div class="field--full" style="grid-column: 1 / -1">
-                    <button class="btn btn--gold btn--lg" type="submit" style="width: 100%">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                      Enviar por WhatsApp
-                    </button>
-                  </div>
-                </form>
-              </section>
-
-              <div class="booking__footer" id="booking-footer">
-                <button class="btn btn--outline" type="button" id="btn-back">Atrás</button>
-                <div class="booking__footer-right">
-                  <span class="booking__hint" id="booking-hint">Paso 1 de 4</span>
-                  <button class="btn btn--primary" type="button" id="btn-next">Continuar</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Ticket de confirmación -->
-            <div class="ticket" id="ticket" hidden>
-              <div class="ticket__head">
-                <span class="ticket__brand" data-bind="brand.name"></span>
-                <span class="badge">RESERVA</span>
-              </div>
-              <h3 class="ticket__title">¡Casi listo!</h3>
-              <p class="ticket__lead" data-bind="texts.ticketLead"></p>
-              <div class="ticket__tear" aria-hidden="true"></div>
-              <dl class="ticket__rows" id="ticket-rows"></dl>
-              <div class="ticket__status" id="ticket-status">
-                <span class="dot dot--amber" aria-hidden="true"></span>
-                <span data-bind="texts.ticketStatus"></span>
-              </div>
-              <div class="ticket__actions" id="ticket-actions"></div>
-              <p class="ticket__fineprint" data-bind="texts.ticketFineprint"></p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="footer">
-      <div class="container footer__top">
-        <div class="footer__intro">
-          <a class="brand brand--light" href="#inicio">
-            <span class="brand__mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-            </span>
-            <span class="brand__text">
-              <strong data-bind="brand.name"></strong>
-              <small data-bind="brand.taglineSmall"></small>
-            </span>
-          </a>
-          <p data-bind="texts.footerIntro"></p>
-        </div>
-
-        <div class="footer__column">
-          <h4>Explorar</h4>
-          <a href="#servicios">Servicios</a>
-          <a href="#sucursales">Sucursales</a>
-          <a href="#reserva">Agendar</a>
-        </div>
-
-        <div class="footer__column">
-          <h4>Contacto</h4>
-          <a href="#" data-wa target="_blank" rel="noopener noreferrer">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            WhatsApp
-          </a>
-          <button type="button" data-action="book">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Reservar turno
-          </button>
-          <a href="#sucursales">Ver sucursales</a>
+          <p class="navbar__status" id="nav-status" role="status"></p>
+          <button type="button" class="btn btn--primary" id="btn-next">Continuar <span aria-hidden="true">&rarr;</span></button>
         </div>
       </div>
 
-      <div class="container footer__bottom">
-        <span>© <span id="year">2026</span> <span data-bind="brand.name"></span>. Todos los derechos reservados.</span>
-        <div class="footer__legal">
-          <a href="#" data-wa target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <details id="privacidad" class="footer__privacy">
-            <summary>Privacidad</summary>
-            <p data-bind="texts.privacidad"></p>
-          </details>
-        </div>
-      </div>
-    </footer>
+      <p class="page__foot">
+        Los datos se guardan solo en tu navegador para que puedas retomar la reserva.
+        Al enviar, la confirmación se entrega por WhatsApp.
+      </p>
+    </section>
+  </main>
 
-    <!-- WhatsApp flotante -->
-    <a class="wa-float" href="#" data-wa target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span class="wa-float__pulse" aria-hidden="true"></span>
-    </a>
-
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
-  </body>
+  <!-- Orden importante: data.js primero (datos), app.js después (lógica) -->
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
 </html>

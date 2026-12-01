@@ -1,196 +1,154 @@
-/* ==========================================================================
-   ESTILO & NAVAJA — CONTENIDO DEL SITIO
-   ==========================================================================
-   Este archivo es TODO lo que el dueño del negocio necesita editar.
-   Cambiá textos, precios, sucursales y el número de WhatsApp AQUÍ.
-   No hace falta tocar js/app.js ni index.html para cambiar contenido.
+/* ============================================================================
+   ESTILO & NAVAJA — DATOS EDITABLES
+   ----------------------------------------------------------------------------
+   Este archivo contiene TODA la información que puedes cambiar sin tocar
+   el código de la aplicación (js/app.js).
 
-   Reglas:
-   - Número de WhatsApp: formato internacional SIN "+", espacios ni guiones.
-     Ejemplo República Dominicana: +1 829 989 0970  ->  "18299890970"
-   - Precios en números simples (sin puntos ni $): 8000
-   - Horarios en formato 24 h "HH:MM".
-   - openDays: 0 = domingo, 1 = lunes ... 6 = sábado.
-   ========================================================================== */
+   Reglas sencillas:
+   - Cambia solo lo que está entre comillas "así" o los números.
+   - No borres comas ni llaves { }.
+   - Si agregas elementos a una lista, agrega una coma al final del anterior.
+   ============================================================================ */
 
-window.SITE_DATA = {
+var DATA = {
 
-  /* ------------------------------------------------------------------
-     EDITA AQUÍ — Marca y contacto
-     ------------------------------------------------------------------ */
-  brand: {
-    name: "Estilo & Navaja",            // Nombre en navbar, hero, footer y ticket
-    taglineSmall: "Barbería · Estilo",  // Texto chico debajo del nombre
-    tagline: "Corte clásico · Barbería · Estilo", // Frase superior del hero
+  /* ---------------------------------------------------------------------------
+     MARCA Y NÚMERO DE WHATSAPP
+     ----------------------------------------------------------------------------
+     numeroWhatsapp: código de país + número, SIN espacios, guiones ni "+".
+     Ejemplos: México 52 → "5215512345678" | Colombia 57 → "573001234567"
+     Este número recibe las confirmaciones de cita.
+  --------------------------------------------------------------------------- */
+  marca: {
+    nombre: "Estilo & Navaja",
+    lema: "Barbería · Citas en línea"
   },
 
-  whatsapp: {
-    // Número que recibe las reservas (sin +, sin espacios, sin guiones)
-    number: "18299890970",
-    // Mensaje del botón "WhatsApp" cuando no hay una cita cargada
-    defaultMessage: "Hola! Quiero agendar una cita en Estilo & Navaja.",
-  },
+  numeroWhatsapp: "5215512345678", // ← CAMBIA ESTE NÚMERO por el tuyo
 
-  links: {
-    instagram: "https://www.instagram.com/", // Enlace del footer (podés dejarlo vacío: "")
-  },
-
-  /* ------------------------------------------------------------------
-     EDITA AQUÍ — Imágenes (pueden ser de Unsplash o rutas locales)
-     ------------------------------------------------------------------ */
-  images: {
-    hero: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1100&q=85",
-    services: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=85",
-  },
-
-  /* ------------------------------------------------------------------
-     EDITA AQUÍ — Textos de la página
-     ------------------------------------------------------------------ */
-  texts: {
-    heroBadge: "Agenda abierta hoy",
-    heroLead:
-      "Elegí sucursal, fecha y horario en menos de un minuto. Nosotros nos encargamos del resto: " +
-      "tijera, navaja y ese detalle que hace la diferencia.",
-    rating: "4.9 · +2.000 cortes",
-    overlayKicker: "LA EXPERIENCIA",
-    overlayLine: "Silla lista. Barbero listo. Vos también.",
-
-    stats: [
-      { value: "3 sucursales", label: "Cerca tuyo" },
-      { value: "Atención", label: "100% personalizada" },
-      { value: "Agenda", label: "Abierta 24/7" },
-    ],
-
-    servicesCaption: "El detalle está en el terminado.",
-    servicesLead:
-      "Cortes con técnica, barbas con carácter y una experiencia pensada para que salgas " +
-      "sintiéndote como querés. Precios orientativos, siempre claros.",
-    priceNote: "Precio orientativo",
-
-    branchesLead:
-      "Tres espacios, la misma pasión por el oficio. Encontrá el más cercano y reservá tu turno.",
-
-    bookingLead:
-      "Cuatro pasos rápidos: sucursal, servicio con fecha, horario y tus datos. " +
-      "Te lleva menos de un minuto y la confirmación llega por WhatsApp.",
-    bookingProvider: "Confirmación por WhatsApp",
-    bookingHint: "Sin registro · sin bases de datos",
-
-    step1Lead: "Todas las sucursales comparten carta y equipo. Elegí la que tengas más a mano.",
-    step2Lead: "¿Qué te hacés hoy? Después elegí el día: solo mostramos los días abiertos.",
-    step3Lead: "Horarios según el bloque de la sucursal y la duración del servicio elegido.",
-    step4Lead:
-      "Tus datos viajan directo al WhatsApp de la barbería para confirmar la cita. " +
-      "No se guardan en ningún servidor.",
-    consent: "Acepto que me contacten por WhatsApp para confirmar mi cita.",
-
-    bannerTitle: "Tu próximo corte empieza aquí.",
-    bannerText: "Sin llamadas, sin esperas. Elegí tu horario y te esperamos con la silla lista.",
-
-    footerIntro:
-      "Barbería de barrio con estándar de ciudad. Cortes, barbas y buenas conversaciones " +
-      "desde hace más de 10 años.",
-    privacidad:
-      "Usamos tus datos únicamente para gestionar y confirmar tu cita. No los compartimos con " +
-      "terceros. Podés pedir su eliminación escribiéndonos por WhatsApp.",
-
-    ticketLead: "Revisá el resumen y envialo para bloquear tu horario.",
-    ticketStatus: "Pendiente de confirmación por WhatsApp",
-    ticketFineprint: "Al enviar se abre WhatsApp con el resumen listo para mandar.",
-  },
-
-  /* ------------------------------------------------------------------
-     EDITA AQUÍ — Sucursales
-     image: foto (Unsplash o ruta local). mapsUrl: enlace de Google Maps.
-     slotMinutes: duración de cada bloque de reserva. capacity: sillas.
-     ------------------------------------------------------------------ */
-  branches: [
+  /* ---------------------------------------------------------------------------
+     SUCURSALES
+     ----------------------------------------------------------------------------
+     id: interno, no repitas entre sucursales (no uses espacios).
+     nombre, direccion, horario: texto libre que se muestra en la tarjeta.
+  --------------------------------------------------------------------------- */
+  sucursales: [
     {
       id: "centro",
-      name: "Sucursal Centro",
-      address: "Av. Corrientes 1234",
-      neighborhood: "San Nicolás",
-      city: "CABA",
-      openDays: [1, 2, 3, 4, 5, 6],
-      openTime: "09:00",
-      closeTime: "20:00",
-      slotMinutes: 30,
-      capacity: 2,
-      image: "https://images.unsplash.com/photo-1792735207211-a96ca7e6ea77?auto=format&fit=crop&w=800&q=80&fm=jpg",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Corrientes+1234+CABA",
-      availabilityLabel: "Turnos disponibles esta semana",
+      nombre: "Sucursal Centro",
+      direccion: "Av. Reforma 128, Col. Centro",
+      horario: "Lun a Sáb · 9:00 – 20:00"
     },
     {
       id: "norte",
-      name: "Sucursal Norte",
-      address: "Av. Santa Fe 3456",
-      neighborhood: "Belgrano",
-      city: "CABA",
-      openDays: [2, 3, 4, 5, 6],
-      openTime: "10:00",
-      closeTime: "21:00",
-      slotMinutes: 45,
-      capacity: 3,
-      image: "https://images.unsplash.com/photo-1792523297859-6b92444b583c?auto=format&fit=crop&w=800&q=80&fm=jpg",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Santa+Fe+3456+CABA",
-      availabilityLabel: "Buena disponibilidad",
-    },
-    {
-      id: "oeste",
-      name: "Sucursal Oeste",
-      address: "Av. Rivadavia 7890",
-      neighborhood: "Caballito",
-      city: "CABA",
-      openDays: [1, 2, 3, 4, 5, 6],
-      openTime: "09:00",
-      closeTime: "19:00",
-      slotMinutes: 30,
-      capacity: 2,
-      image: "https://images.unsplash.com/photo-1781768526571-ef9c333279c7?auto=format&fit=crop&w=800&q=80&fm=jpg",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Rivadavia+7890+CABA",
-      availabilityLabel: "Últimos turnos del día",
-    },
+      nombre: "Sucursal Norte",
+      direccion: "Plaza Norte Local 14, Av. Insurgentes",
+      horario: "Lun a Sáb · 10:00 – 19:00"
+    }
   ],
 
-  /* ------------------------------------------------------------------
-     EDITA AQUÍ — Servicios (carta)
-     durationMinutes: cuánto ocupa el turno. price: en números simples.
-     ------------------------------------------------------------------ */
-  services: [
-    {
-      id: "corte",
-      name: "Corte clásico / Fade",
-      description: "Corte a medida con tijera y máquina, lavado y terminación.",
-      durationMinutes: 30,
-      price: 8000,
-    },
-    {
-      id: "barba",
-      name: "Barba + toalla caliente",
-      description: "Perfilado, toalla caliente, aceites y finishing.",
-      durationMinutes: 30,
-      price: 6000,
-    },
-    {
-      id: "combo",
-      name: "Corte + Barba completo",
-      description: "La experiencia completa: corte, barba y toalla caliente.",
-      durationMinutes: 60,
-      price: 12000,
-    },
-    {
-      id: "cejas",
-      name: "Diseño de cejas",
-      description: "Diseño y depilación con cuchilla, simetría facial.",
-      durationMinutes: 20,
-      price: 4500,
-    },
-    {
-      id: "facial",
-      name: "Limpieza facial / Capilar",
-      description: "Rutina de limpieza e hidratación para rostro y cabello.",
-      durationMinutes: 45,
-      price: 9000,
-    },
+  /* ---------------------------------------------------------------------------
+     SERVICIOS / MOTIVOS DE CITA
+     ----------------------------------------------------------------------------
+     duracionMin: duración en minutos (número).
+     precioDesde: precio de referencia en pesos (número, sin $).
+     Se muestran como "Duración estimada: 45 min · Desde $350".
+  --------------------------------------------------------------------------- */
+  servicios: [
+    { id: "corte-clasico",  nombre: "Corte clásico",        duracionMin: 45, precioDesde: 350 },
+    { id: "corte-barba",    nombre: "Corte + arreglo de barba", duracionMin: 60, precioDesde: 450 },
+    { id: "barba",          nombre: "Arreglo de barba",     duracionMin: 30, precioDesde: 250 },
+    { id: "afeitado",       nombre: "Afeitado clásico a navaja", duracionMin: 45, precioDesde: 380 },
+    { id: "corte-infantil", nombre: "Corte infantil",       duracionMin: 30, precioDesde: 280 }
   ],
+
+  /* ---------------------------------------------------------------------------
+     FRANJAS DE HORARIO (agrupación visual del paso 3)
+     ----------------------------------------------------------------------------
+     desde / hasta: formato "HH:MM" en 24 horas.
+     Los horarios individuales se generan cada 30 min dentro de cada franja.
+  --------------------------------------------------------------------------- */
+  franjas: [
+    { id: "manana", titulo: "Mañana", icono: "🌅", desde: "09:00", hasta: "12:00" },
+    { id: "tarde",  titulo: "Tarde",  icono: "☀️", desde: "12:00", hasta: "17:00" },
+    { id: "noche",  titulo: "Noche",  icono: "🌙", desde: "17:00", hasta: "20:00" }
+  ],
+
+  /* ---------------------------------------------------------------------------
+     DISPONIBILIDAD
+     ----------------------------------------------------------------------------
+     diasCerrados: día(s) de la semana cerrados en TODAS las sucursales.
+       0 = domingo, 1 = lunes … 6 = sábado. Ejemplo [0] = cerramos domingos.
+     mesesAdelante: cuántos meses puede navegar el cliente en el calendario.
+     ocupacion: disponibilidad simulada y determinista (misma siempre).
+       tasa: 0 = todo libre · 0.5 = mitad ocupada · 1 = todo ocupado.
+       Puedes dejar de usar la simulación poniendo tasa en 0.
+  --------------------------------------------------------------------------- */
+  disponibilidad: {
+    diasCerrados: [0],   // domingo cerrado
+    mesesAdelante: 3,
+    ocupacion: {
+      tasa: 0.38,        // 38% de los horarios aparecen ocupados (demo)
+      semilla: "estilo-navaja-2024"  // cambia esto para “barajar” la demo
+    }
+  },
+
+  /* ---------------------------------------------------------------------------
+     TEXTOS DE LA INTERFAZ
+     ----------------------------------------------------------------------------
+     Mensajes de ayuda de la barra inferior y avisos legales breves.
+  --------------------------------------------------------------------------- */
+  textos: {
+    subtitulo: "Elige sucursal, día y horario. Confirmamos por WhatsApp al instante.",
+    pill1: "Validación de datos en el navegador",
+    pill2: "Sin registro ni costo · Envía por WhatsApp",
+
+    ayuda: {
+      1: "Elige una sucursal para continuar",
+      2: "Selecciona un día disponible en el calendario",
+      3: "Elige un horario",
+      4: "Completa tus datos y revisa la cita",
+      listas: {
+        1: "Todo listo para continuar",
+        2: "Todo listo para continuar",
+        3: "Todo listo para continuar",
+        4: "Revisa el resumen y envía por WhatsApp"
+      }
+    },
+
+    botones: {
+      continuar: "Continuar",
+      revisar: "Revisar cita",
+      enviar: "Enviar por WhatsApp"
+    },
+
+    avisoPrivacidad: "Tus datos solo se usan para gestionar esta cita. La disponibilidad mostrada es orientativa: la hora final la confirma la barbería por WhatsApp.",
+
+    mensajeWhatsapp: [
+      "Hola, quiero agendar una cita en {marca}.",
+      "Sucursal: {sucursal}",
+      "Fecha: {fecha}",
+      "Hora: {hora}",
+      "Servicio: {servicio}",
+      "Nombre: {nombre}",
+      "Teléfono: {telefono}",
+      "Nota: {nota}"
+    ]
+  }
 };
+
+/* Congelamos el objeto para evitar modificaciones accidentales desde app.js */
+if (typeof Object.freeze === "function") {
+  Object.freeze(DATA.marca);
+  Object.freeze(DATA.sucursales.map(Object.freeze));
+  Object.freeze(DATA.sucursales);
+  Object.freeze(DATA.servicios.map(Object.freeze));
+  Object.freeze(DATA.servicios);
+  Object.freeze(DATA.franjas.map(Object.freeze));
+  Object.freeze(DATA.franjas);
+  Object.freeze(DATA.disponibilidad);
+  Object.freeze(DATA.disponibilidad.ocupacion);
+  Object.freeze(DATA.textos.ayuda);
+  Object.freeze(DATA.textos.botones);
+  Object.freeze(DATA.textos);
+}
