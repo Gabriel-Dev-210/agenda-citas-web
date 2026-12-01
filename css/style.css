@@ -794,3 +794,14 @@ section { scroll-margin-top: 88px; }
   .smart-image--loading::after { animation: none; }
   .smart-image--loaded:hover img { transform: none; }
 }
+
+/* ==========================================================================
+   AJUSTES SITIO ESTÁTICO (HTML+CSS+JS puro)
+   ========================================================================== */
+[hidden] { display: none !important; }
+
+.service-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-top: 26px; }
+@media (max-width: 680px) { .service-picker { grid-template-columns: 1fr; } }
+
+.calendar .field { margin-top: 0; }
+@media (max-width: 900px) { .service-picker { grid-template-columns: 1fr; } }

@@ -1,8 +1,4 @@
-node_modules
-dist
-.env
-.env.local
-.env.*.local
+# Sitio estático: no hay build ni dependencias.
 .DS_Store
-*.tsbuildinfo
-.wrangler
+Thumbs.db
+*.log

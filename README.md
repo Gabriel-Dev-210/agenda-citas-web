@@ -1,61 +1,60 @@
 # Agenda Citas Web
 
-Sitio web de una barbería/salón para **agendar citas en línea**. El cliente elige sucursal, servicio, fecha y hora, deja sus datos y el resumen de la cita se envía por WhatsApp.
+Sitio estático de una barbería para **agendar citas en línea**. Sin frameworks, sin build y sin base de datos: HTML + CSS + JavaScript puro. El cliente elige sucursal, servicio, fecha y hora, deja sus datos y el resumen de la cita se envía por WhatsApp.
+
+**Sitio publicado:** https://gabriel-dev-210.github.io/agenda-citas-web/
 
 ## Stack
 
-- [Vite](https://vitejs.dev/) + [React](https://react.dev/) + TypeScript
-- Despliegue en [Cloudflare Pages](https://pages.cloudflare.com/) (configuración de Wrangler en `wrangler.toml`)
+- HTML5 semántico + CSS (variables en `:root`) + JavaScript vanilla (ES5/ES2015+, sin dependencias)
+- Hosting: GitHub Pages (se publica automáticamente en cada push a `main`)
 
-## Requisitos
+## Estructura
 
-- Node.js 18 o superior
-- npm
-
-## Ejecutar en local
-
-```bash
-npm install
-npm run dev
+```
+index.html        → página única (una sola vista)
+css/style.css     → estilos (tokens en :root)
+js/data.js        → TODO el contenido editable (ver abajo)
+js/app.js         → lógica de render y de reserva
+favicon.svg       → ícono del sitio
 ```
 
-## Build y despliegue
+## Editar el contenido (dueño del negocio)
 
-### GitHub Pages (automático)
+Abrí `js/data.js` y buscá los bloques marcados con **`EDITA AQUÍ`**:
 
-Cada push a `main` ejecuta el workflow `.github/workflows/deploy.yml`, que instala dependencias, compila con `npm run build` y publica `dist/` en GitHub Pages.
+- **Marca y contacto**: nombre, tagline, número de WhatsApp (formato internacional sin `+`, espacios ni guiones) y mensaje inicial.
+- **Imágenes**: hero y servicios (Unsplash o rutas locales).
+- **Textos**: lead del hero, servicios, sucursales, reserva, banner y footer.
+- **Sucursales**: nombre, dirección, ciudad, días y horarios de apertura (`openDays`: 0=domingo, 1=lunes… 6=sábado), duración del bloque, foto y enlace de Google Maps.
+- **Servicios**: nombre, descripción, duración y precio (en números simples: `8000`).
 
-- URL pública: https://gabriel-dev-210.github.io/agenda-citas-web/
-- En el repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-- También se puede lanzar a mano desde la pestaña **Actions** (`workflow_dispatch`).
+Los precios y horarios que cambies acá se reflejan solos en la carta y en los horarios disponibles del reservador. No hace falta tocar `index.html` ni `app.js`.
 
-### Build local
+## Probar en local
 
-```bash
-npm run build      # genera la carpeta dist/
-npm run preview    # sirve dist/ en local
-```
+Opción 1 — abrir directamente el archivo `index.html` en el navegador (doble clic).
 
-### Cloudflare Pages (alternativa)
-
-Puedes conectar el repositorio desde Cloudflare Pages con comando de build `npm run build` y directorio de salida `dist`, o desplegar a mano con `npx wrangler pages deploy dist`.
-
-### Secrets de GitHub (opcionales)
-
-Las variables `VITE_*` se pueden definir como **Secrets** del repo (Settings → Secrets and variables → Actions): `VITE_DB_PROVIDER`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_BRAND_NAME`, `VITE_WHATSAPP_NUMBER`.
-
-**Sin secrets, la app funciona en modo mock** (los valores por defecto de la marca y el número de WhatsApp, sin guardar citas en ninguna base de datos). Un secret vacío equivale a no definirlo.
-
-Nota: las variables `VITE_*` se incrustan en el build; cualquier valor que se ponga ahí es visible en el JavaScript publicado. No guardes claves privadas en ellas.
-
-## Variables de entorno
-
-Las variables de entorno van en un archivo `.env` local (o en el panel de Cloudflare Pages). Usa `.env.example` como plantilla:
+Opción 2 — servidor estático (recomendado):
 
 ```bash
-cp .env.example .env
+python -m http.server 8080   # o: npx serve
 ```
 
-- **No subas `.env` a GitHub.** Ya está excluido en `.gitignore`.
-- Las variables de marca (nombre, WhatsApp) se configuran con `VITE_BRAND_*` y `VITE_WHATSAPP_*`.
-- Las variables de Supabase/Firebase son opcionales y no son necesarias para el flujo actual.
+y abrir `http://localhost:8080`.
+
+## Cómo funciona la reserva
+
+1. **Sucursal** → 2. **Servicio y fecha** → 3. **Horario** → 4. **Datos + enviar**.
+   Al confirmar se abre WhatsApp con el resumen listo (`wa.me`). Los horarios se calculan con los bloques y horarios de cada sucursal; el borrador queda guardado en `localStorage` (solo en el navegador del cliente, sin servidores).
+
+## Publicar
+
+Cada push a `main` se publica automáticamente en GitHub Pages (branch `main`, carpeta raíz). No hay build ni pasos intermedios.
+
+- URL: https://gabriel-dev-210.github.io/agenda-citas-web/
+- Repo: **Settings → Pages → Build and deployment → Deploy from a branch (main / root)**.
+
+## Privacidad
+
+Los datos del formulario viajan por WhatsApp y no se guardan en ningún servidor. Ver `#privacidad` en el footer del sitio.

@@ -1,5 +1,0 @@
-# Referencia para desplegar también desde la CLI de Wrangler.
-# En la UI de Cloudflare Pages estos valores se configurean en el panel.
-name = "estilo-y-navaja"
-pages_build_output_dir = "dist"
-compatibility_date = "2026-11-01"
