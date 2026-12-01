@@ -2,12 +2,13 @@
    ESTILO & NAVAJA — LÓGICA DE LA APLICACIÓN
    ----------------------------------------------------------------------------
    Todo el flujo de reserva vive aquí: stepper, calendario, horarios,
-   formulario, validación y enlace de WhatsApp.
+   formulario, comprobante final, validación y enlace de WhatsApp.
+   Además renderiza las secciones de la página (hero, servicios, sucursales)
+   a partir de ./js/data.js para que todo sea editable en un solo lugar.
 
    - Estado en memoria + respaldo en localStorage (con try/catch: si el
    almacenamiento está bloqueado, la app sigue funcionando sin guardar).
    - Sin frameworks, sin dependencias. Vanilla JS (ES2015+).
-   - Los datos editables están en ./js/data.js
    ============================================================================ */
 (function () {
   "use strict";
@@ -15,7 +16,9 @@
   /* ============================== UTILIDADES ============================== */
 
   var STEP_TITULOS = ["Sucursal", "Fecha", "Horario", "Datos"];
-  var TOTAL_PASOS = 4;
+  var TOTAL_PASOS = 4;      // pasos visibles del stepper
+  var PASO_REVISION = 5;    // vista final de comprobante
+  var MAX_PASO = 5;
   var STORAGE_KEY = "estilo-navaja-cita-v1";
 
   function $(id) { return document.getElementById(id); }
@@ -85,6 +88,21 @@
   function minutos(hhmm) {
     var p = hhmm.split(":");
     return Number(p[0]) * 60 + Number(p[1]);
+  }
+
+  /* ---------- Formatos de dinero y duración ---------- */
+
+  /** 8500 → "$8.500" (separador de miles con punto, tabular en CSS). */
+  function formatMoney(n) {
+    var s = String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return "$" + s;
+  }
+
+  /** 60 → "1 h" · 45 → "45 min" · 30 → "30 min". */
+  function duracionTexto(min) {
+    min = Number(min) || 0;
+    if (min >= 60 && min % 60 === 0) return (min / 60) + " h";
+    return min + " min";
   }
 
   /* ---------- Horarios generados desde las franjas de data.js ---------- */
@@ -180,13 +198,59 @@
     if (state.hora && !state.fecha) state.hora = null;
     var mesActual = keyFecha(hoy()).slice(0, 7);
     if (!state.mes || state.mes < mesActual) state.mes = mesActual;
-    state.paso = Math.min(Math.max(1, Number(state.paso) || 1), TOTAL_PASOS);
+    state.paso = Math.min(Math.max(1, Number(state.paso) || 1), MAX_PASO);
+
+    // La revisión exige todo el flujo completo; si falta algo, volvemos al paso 4
+    if (state.paso === PASO_REVISION) {
+      var srv = servicioPorId(state.servicio);
+      if (!state.sucursal || !state.fecha || !state.hora || !srv ||
+          !state.nombre.trim() || !state.telefono.trim() || !state.acepta) {
+        state.paso = TOTAL_PASOS;
+      }
+    }
   }
 
   function resetSelecciones(desdePaso) {
     if (desdePaso <= 1) state.sucursal = null;
     if (desdePaso <= 2) { state.fecha = null; state.hora = null; }
     if (desdePaso <= 3) state.hora = null;
+  }
+
+  /** Borra TODO el estado (localStorage incluido) y vuelve al paso 1. */
+  function resetReserva() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (e) { /* sin problema si el almacenamiento está bloqueado */ }
+    state.paso = 1;
+    state.sucursal = null;
+    state.fecha = null;
+    state.hora = null;
+    state.servicio = null;
+    state.nombre = "";
+    state.telefono = "";
+    state.nota = "";
+    state.acepta = false;
+    state.mes = keyFecha(hoy()).slice(0, 7);
+    guardarEstado();
+    render();
+    var r = $("reserva");
+    if (r && r.scrollIntoView) r.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ============================== LOOKUPS ============================== */
+
+  function sucursalPorId(id) {
+    for (var i = 0; i < DATA.sucursales.length; i++) {
+      if (DATA.sucursales[i].id === id) return DATA.sucursales[i];
+    }
+    return null;
+  }
+
+  function servicioPorId(id) {
+    for (var i = 0; i < DATA.servicios.length; i++) {
+      if (DATA.servicios[i].id === id) return DATA.servicios[i];
+    }
+    return null;
   }
 
   /* ============================== RENDER: STEPPER Y CHIPS ============================== */
@@ -225,7 +289,8 @@
         ol.appendChild(el("li", { class: "stepper__item", "aria-current": estado === "activo" ? "step" : null }, [btn]));
       })(i);
     }
-    refs.progress.style.width = ((state.paso - 1) / (TOTAL_PASOS - 1)) * 100 + "%";
+    var progreso = state.paso >= PASO_REVISION ? 1 : (state.paso - 1) / (TOTAL_PASOS - 1);
+    refs.progress.style.width = (progreso * 100) + "%";
   }
 
   function renderChips() {
@@ -235,7 +300,7 @@
 
     if (state.sucursal) {
       var s = sucursalPorId(state.sucursal);
-      chips.push(chip("Sucursal: " + s.nombre, function () {
+      if (s) chips.push(chip("Sucursal: " + s.nombre, function () {
         resetSelecciones(1); state.paso = 1; render();
       }));
     }
@@ -249,6 +314,12 @@
         state.hora = null; state.paso = 3; render();
       }));
     }
+    if (state.servicio) {
+      var srv = servicioPorId(state.servicio);
+      if (srv) chips.push(chip(srv.nombre, function () {
+        state.servicio = null; state.paso = 4; render();
+      }));
+    }
     if (!chips.length) {
       cont.appendChild(el("p", { class: "chips__empty", text: "Aún no has elegido nada: empieza por la sucursal." }));
     } else {
@@ -256,7 +327,7 @@
     }
 
     function chip(texto, onQuitar) {
-      return el("span", { class: "chip tnum-mixed" }, [
+      return el("span", { class: "chip" }, [
         el("span", { class: "chip__text", text: texto }),
         el("button", {
           type: "button",
@@ -266,20 +337,6 @@
         }, [el("span", { "aria-hidden": "true", text: "×" })])
       ]);
     }
-  }
-
-  function sucursalPorId(id) {
-    for (var i = 0; i < DATA.sucursales.length; i++) {
-      if (DATA.sucursales[i].id === id) return DATA.sucursales[i];
-    }
-    return DATA.sucursales[0];
-  }
-
-  function servicioPorId(id) {
-    for (var i = 0; i < DATA.servicios.length; i++) {
-      if (DATA.servicios[i].id === id) return DATA.servicios[i];
-    }
-    return null;
   }
 
   /* ============================== PASO 1: SUCURSAL ============================== */
@@ -307,7 +364,7 @@
           el("span", { class: "branch-card__name", text: s.nombre }),
           el("span", { class: "branch-card__meta" }, [
             el("span", { class: "branch-card__dir", text: s.direccion }),
-            el("span", { class: "branch-card__horario tnum", text: s.horario })
+            el("span", { class: "branch-card__horario tnum", text: s.dias || s.horario })
           ])
         ])
       ]);
@@ -357,7 +414,7 @@
     // --- Cuadrícula ---
     var grid = el("div", { class: "cal-grid", role: "grid", "aria-label": "Días de " + MESES[mesIdx] + " de " + anio });
     DIAS_SEMANA.forEach(function (d) {
-      grid.appendChild(el("span", { class: "cal-head", role: "columnheader", text: d }));
+      grid.appendChild(el("span", { class: "cal-head tnum", role: "columnheader", text: d }));
     });
 
     var primero = new Date(anio, mesIdx, 1);
@@ -369,7 +426,7 @@
     for (var dNum = 1; dNum <= diasMes; dNum++) {
       (function (d) {
         var key = anio + "-" + pad2(mesIdx + 1) + "-" + pad2(d);
-        var abierto = diaAbierto(key) && state.sucursal;
+        var abierto = diaAbierto(key) && !!state.sucursal;
         var conCupos = state.sucursal ? diaConCupos(state.sucursal, key) : false;
         var seleccionado = state.fecha === key;
 
@@ -397,6 +454,22 @@
       })(dNum);
     }
     cont.appendChild(grid);
+
+    // --- Leyenda + nota sobre duración de bloques ---
+    var leg = DATA.textos.leyenda;
+    cont.appendChild(el("div", { class: "legend-row" }, [
+      el("p", { class: "legend" }, [
+        el("span", { class: "legend__dot legend__dot--ok", "aria-hidden": "true" }),
+        el("span", { text: leg.ok }),
+        el("span", { class: "legend__sep", "aria-hidden": "true" }),
+        el("span", { class: "legend__dot legend__dot--off", "aria-hidden": "true" }),
+        el("span", { text: leg.ocupado }),
+        el("span", { class: "legend__sep", "aria-hidden": "true" }),
+        el("span", { class: "legend__dot legend__dot--closed", "aria-hidden": "true" }),
+        el("span", { text: leg.cerrado })
+      ]),
+      el("p", { class: "legend legend--note tnum", text: leg.bloques })
+    ]));
 
     if (!state.sucursal) {
       cont.appendChild(el("p", { class: "step__hint", text: "Vuelve al paso 1 y elige una sucursal para ver la disponibilidad." }));
@@ -462,13 +535,15 @@
       cont.appendChild(el("section", { class: "band", "aria-label": "Horarios de la " + f.titulo.toLowerCase() }, [head, grid]));
     });
 
+    var leg = DATA.textos.leyenda;
     cont.appendChild(el("p", { class: "legend" }, [
       el("span", { class: "legend__dot legend__dot--ok", "aria-hidden": "true" }),
-      el("span", { text: "Disponible" }),
-      el("span", { class: "legend__sep", "aria-hidden": "true" }, []),
+      el("span", { text: leg.ok }),
+      el("span", { class: "legend__sep", "aria-hidden": "true" }),
       el("span", { class: "legend__dot legend__dot--off", "aria-hidden": "true" }),
-      el("span", { text: "Ocupado o ya pasó" })
+      el("span", { text: leg.ocupado })
     ]));
+    cont.appendChild(el("p", { class: "legend legend--note tnum", text: leg.bloques }));
 
     if (totalLibres === 0) {
       cont.appendChild(el("p", { class: "step__hint", text: "No queda ningún horario libre este día. Prueba otra fecha en el calendario." }));
@@ -518,7 +593,7 @@
       }, [
         input,
         el("span", { class: "service-opt__name", text: s.nombre }),
-        el("span", { class: "service-opt__meta tnum", text: s.duracionMin + " min · desde $" + s.precioDesde })
+        el("span", { class: "service-opt__meta tnum", text: duracionTexto(s.duracionMin) + " · desde " + formatMoney(s.precioDesde) })
       ]));
     });
     fs.appendChild(opts);
@@ -563,10 +638,6 @@
     form.appendChild(el("p", { class: "form__notice", text: DATA.textos.avisoPrivacidad }));
     cont.appendChild(form);
 
-    // --- Panel de resumen/revisión ---
-    cont.appendChild(el("div", { class: "summary", id: "summary", "aria-label": "Resumen de la cita" }));
-    renderResumen();
-
     /* ---------- helpers locales ---------- */
 
     function campoTexto(cfg) {
@@ -593,10 +664,13 @@
 
     function hintServicio() {
       var s = servicioPorId(state.servicio);
-      if (s) return "Duración estimada: " + s.duracionMin + " min · Desde $" + s.precioDesde;
-      var min = 0, precio = Infinity;
-      DATA.servicios.forEach(function (x) { min = Math.max(min, x.duracionMin); precio = Math.min(precio, x.precioDesde); });
-      return "Duración estimada: entre 30 y " + min + " min · Desde $" + precio;
+      if (s) return "Duración estimada: " + duracionTexto(s.duracionMin) + " · Desde " + formatMoney(s.precioDesde);
+      var max = 0, precio = Infinity;
+      DATA.servicios.forEach(function (x) {
+        max = Math.max(max, x.duracionMin);
+        precio = Math.min(precio, x.precioDesde);
+      });
+      return "Duración estimada: entre 30 y " + duracionTexto(max) + " · Desde " + formatMoney(precio);
     }
   }
 
@@ -606,7 +680,7 @@
     cont.textContent = "";
 
     var filas = [
-      ["Sucursal", state.sucursal ? sucursalPorId(state.sucursal).nombre : "—"],
+      ["Sucursal", state.sucursal ? (sucursalPorId(state.sucursal) || {}).nombre || "—" : "—"],
       ["Fecha", state.fecha ? fechaLarga(state.fecha) : "—"],
       ["Hora", state.hora || "—"],
       ["Servicio", (servicioPorId(state.servicio) || {}).nombre || "—"],
@@ -623,6 +697,73 @@
       ]));
     });
     cont.appendChild(dl);
+  }
+
+  /* ============================== PASO 5: COMPROBANTE ============================== */
+
+  function renderRevision() {
+    var cont = refs.step5;
+    cont.textContent = "";
+
+    var comp = DATA.textos.comprobante;
+    var s = sucursalPorId(state.sucursal);
+    var srv = servicioPorId(state.servicio);
+
+    // Encabezado: "E&N · Comprobante de reserva" + saludo personalizado
+    cont.appendChild(el("p", { class: "review__eyebrow", text: comp.eyebrow }));
+    var nombre = state.nombre.trim();
+    var saludo = nombre
+      ? comp.saludo.replace("{nombre}", nombre)
+      : comp.saludoSinNombre;
+    cont.appendChild(el("h2", { class: "review__title", id: "step-5-title", text: saludo }));
+
+    // Resumen / comprobante
+    var filas = [
+      ["Sucursal", (s ? s.nombre : "—"), (s ? s.direccion : "")],
+      ["Servicio", srv ? srv.nombre : "—", ""],
+      ["Fecha", state.fecha ? fechaLarga(state.fecha) : "—", ""],
+      ["Horario", state.hora || "—", ""],
+      ["Duración", srv ? duracionTexto(srv.duracionMin) : "—", ""],
+      ["Precio orientativo", srv ? formatMoney(srv.precioDesde) : "—", ""],
+      ["Nombre", state.nombre.trim() || "—", ""],
+      ["Teléfono", state.telefono.trim() || "—", ""],
+      ["Nota", state.nota.trim() || "Sin nota", ""]
+    ];
+
+    var dl = el("dl", { class: "summary summary--review", "aria-label": "Comprobante de la reserva" });
+    filas.forEach(function (f) {
+      var dd = el("dd", { class: "summary__desc" + (f[0] === "Horario" || f[0] === "Duración" || f[0] === "Precio orientativo" || f[0] === "Teléfono" ? " tnum" : "") },
+        [document.createTextNode(f[1])]);
+      if (f[2]) {
+        dd.appendChild(el("span", { class: "summary__sub", text: f[2] }));
+      }
+      dl.appendChild(el("div", { class: "summary__row" }, [
+        el("dt", { class: "summary__term", text: f[0] }),
+        dd
+      ]));
+    });
+    cont.appendChild(dl);
+
+    // Aviso: los datos no se guardan en ningún servidor
+    cont.appendChild(el("p", { class: "review__aviso", text: comp.aviso }));
+
+    // Acciones: WhatsApp (principal) · Editar datos · Reiniciar reserva
+    var acciones = el("div", { class: "review__actions" });
+    acciones.appendChild(el("a", {
+      class: "btn btn--primary", href: enlaceWhatsapp(), target: "_blank", rel: "noopener",
+      text: DATA.textos.botones.enviar
+    }));
+    acciones.appendChild(el("button", {
+      type: "button",
+      class: "btn btn--ghost",
+      click: function () { state.paso = TOTAL_PASOS; guardarEstado(); render(); }
+    }, [document.createTextNode(DATA.textos.botones.editar)]));
+    acciones.appendChild(el("button", {
+      type: "button",
+      class: "review__reset",
+      click: resetReserva
+    }, [document.createTextNode(DATA.textos.botones.reiniciar)]));
+    cont.appendChild(acciones);
   }
 
   /* ============================== VALIDACIÓN ============================== */
@@ -673,6 +814,8 @@
         .replace("{fecha}", state.fecha ? fechaLarga(state.fecha) : "")
         .replace("{hora}", state.hora || "")
         .replace("{servicio}", srv ? srv.nombre : "")
+        .replace("{duracion}", srv ? duracionTexto(srv.duracionMin) : "")
+        .replace("{precio}", srv ? formatMoney(srv.precioDesde) : "")
         .replace("{nombre}", state.nombre.trim())
         .replace("{telefono}", state.telefono.trim())
         .replace("{nota}", state.nota.trim() || "Sin nota");
@@ -702,12 +845,13 @@
     if (n === 1) return !!state.sucursal;
     if (n === 2) return !!state.fecha && diaAbierto(state.fecha);
     if (n === 3) return !!state.hora;
+    if (n === TOTAL_PASOS) return validarFormulario();
     return true;
   }
 
   function etiquetaBotonPrincipal() {
-    if (state.paso === 4) return DATA.textos.botones.enviar;
-    if (state.paso === 3) return DATA.textos.botones.revisar;
+    if (state.paso === PASO_REVISION) return DATA.textos.botones.enviar;
+    if (state.paso === TOTAL_PASOS) return DATA.textos.botones.revisar;
     return DATA.textos.botones.continuar;
   }
 
@@ -717,7 +861,19 @@
   }
 
   function avanzar() {
-    if (state.paso === 4) { intentarEnviar(); return; }
+    if (state.paso === PASO_REVISION) { intentarEnviar(); return; }
+    if (state.paso === TOTAL_PASOS) {
+      if (!validarFormulario()) {
+        refs.status.textContent = "Revisa los campos marcados en rojo.";
+        var primerError = document.querySelector(".field-error:not(:empty)");
+        if (primerError) primerError.scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+      state.paso = PASO_REVISION;
+      guardarEstado();
+      render();
+      return;
+    }
     if (!pasoCompleto(state.paso)) {
       refs.status.textContent = textoEstado();
       return;
@@ -741,6 +897,7 @@
     renderCalendario();
     renderHorarios();
     renderDatos();
+    renderRevision();
     refs.steps.forEach(function (sec, i) {
       sec.hidden = i + 1 !== state.paso;
     });
@@ -755,9 +912,194 @@
     var etiqueta = etiquetaBotonPrincipal();
     refs.next.textContent = "";
     refs.next.appendChild(document.createTextNode(etiqueta));
-    refs.next.appendChild(el("span", { "aria-hidden": "true", text: state.paso === 4 ? "" : " →" }));
+    refs.next.appendChild(el("span", { "aria-hidden": "true", text: state.paso === TOTAL_PASOS || state.paso === PASO_REVISION ? "" : " →" }));
     refs.status.textContent = textoEstado();
   }
+
+  /* ============================== SECCIONES DE LA PÁGINA ============================== */
+
+  function aplicarFoto(img, url, alt) {
+    if (!img) return;
+    if (alt) img.alt = alt;
+    if (url) {
+      img.src = url;
+      img.style.display = "";
+      if (img.parentElement) img.parentElement.classList.remove("photo--fallback");
+    } else {
+      img.removeAttribute("src");
+      img.style.display = "none";
+      if (img.parentElement) img.parentElement.classList.add("photo--fallback");
+    }
+  }
+
+  function renderHero() {
+    var t = DATA.textos.hero;
+
+    aplicarFoto($("hero-img"), DATA.fotos.hero, t.fotoAlt);
+
+    var eyebrow = $("hero-eyebrow");
+    if (eyebrow) eyebrow.textContent = t.eyebrow;
+    var tA = $("hero-titulo-a");
+    if (tA) tA.textContent = t.tituloA;
+    var tB = $("hero-titulo-b");
+    if (tB) tB.textContent = t.tituloB;
+    var p = $("hero-parrafo");
+    if (p) p.textContent = t.parrafo;
+    var rating = $("hero-rating");
+    if (rating) rating.textContent = t.rating;
+    var expLbl = $("hero-exp-label");
+    if (expLbl) expLbl.textContent = t.experienciaEtiqueta;
+    var expTxt = $("hero-exp-texto");
+    if (expTxt) expTxt.textContent = t.experienciaTexto;
+
+    // Botón WhatsApp del hero
+    var wa = $("hero-wa");
+    if (wa) {
+      var numero = String(DATA.numeroWhatsapp).replace(/[^0-9]/g, "");
+      wa.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(t.whatsappMensaje);
+    }
+
+    // Indicador "Hoy abierto · 09:00–20:00" según el día actual
+    var st = $("hero-status");
+    if (st) {
+      var dow = hoy().getDay();
+      var cerrado = DATA.disponibilidad.diasCerrados.indexOf(dow) !== -1;
+      var desde = DATA.franjas[0] ? DATA.franjas[0].desde : "09:00";
+      var hasta = DATA.franjas[DATA.franjas.length - 1] ? DATA.franjas[DATA.franjas.length - 1].hasta : "20:00";
+      st.textContent = cerrado
+        ? t.estadoCerrado
+        : t.estadoAbierto.replace("{horario}", desde + "–" + hasta);
+    }
+  }
+
+  function renderServicios() {
+    var cont = $("servicios-list");
+    if (!cont) return;
+    cont.textContent = "";
+
+    aplicarFoto($("serv-img"), DATA.fotos.servicios, "Detalle de barbería: herramientas y sillón");
+
+    var t = DATA.textos.serviciosSeccion;
+    var badge = $("serv-badge-titulo");
+    if (badge) badge.textContent = t.badgeTitulo;
+    var badgeSub = $("serv-badge-sub");
+    if (badgeSub) badgeSub.textContent = t.badgeSub;
+    var firmaT = $("serv-firma-titulo");
+    if (firmaT) firmaT.textContent = t.firmaTitulo;
+    var firmaTxt = $("serv-firma-texto");
+    if (firmaTxt) firmaTxt.textContent = t.firmaTexto;
+
+    DATA.servicios.forEach(function (s) {
+      cont.appendChild(el("article", { class: "svc-card" }, [
+        el("div", { class: "svc-card__info" }, [
+          el("h3", { class: "svc-card__nombre", text: s.nombre }),
+          el("p", { class: "svc-card__desc", text: s.desc || "" })
+        ]),
+        el("div", { class: "svc-card__meta" }, [
+          el("span", { class: "svc-card__precio tnum", text: formatMoney(s.precioDesde) }),
+          el("span", { class: "svc-card__dur tnum", text: duracionTexto(s.duracionMin) })
+        ])
+      ]));
+    });
+  }
+
+  function renderSucursalesGrid() {
+    var cont = $("sucursales-grid");
+    if (!cont) return;
+    cont.textContent = "";
+
+    var t = DATA.textos.sucursalesSeccion;
+
+    DATA.sucursales.forEach(function (s) {
+      var foto = (DATA.fotos.sucursales || {})[s.id] || "";
+
+      var img = el("img", { alt: "Frente de " + s.nombre, loading: "lazy" });
+      if (foto) img.src = foto;
+      else img.style.display = "none";
+
+      var media = el("div", { class: "store-card__media" + (foto ? "" : " photo--fallback") }, [
+        img,
+        el("span", { class: "store-card__zona", text: s.zona })
+      ]);
+
+      var body = el("div", { class: "store-card__body" }, [
+        el("h3", { class: "store-card__nombre", text: s.nombre }),
+        el("p", { class: "store-card__dir", text: s.direccion }),
+        el("p", { class: "store-card__dias tnum", text: s.dias || s.horario || "" }),
+        el("p", { class: "store-card__detalle", text: s.detalle || "" })
+      ]);
+
+      var acciones = el("div", { class: "store-card__acciones" }, [
+        el("button", {
+          type: "button",
+          class: "btn btn--primary btn--sm",
+          "aria-label": "Agendar en " + s.nombre,
+          click: function () { agendarSucursal(s.id); }
+        }, [document.createTextNode(t.btnAgendar)]),
+        el("a", {
+          class: "btn btn--ghost btn--sm",
+          href: s.mapaUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.direccion)),
+          target: "_blank",
+          rel: "noopener"
+        }, [document.createTextNode(t.btnMapa)])
+      ]);
+
+      cont.appendChild(el("article", { class: "store-card" }, [media, body, acciones]));
+    });
+  }
+
+  function renderFooter() {
+    var f = DATA.textos.footer;
+
+    var desc = $("footer-desc");
+    if (desc) desc.textContent = DATA.marca.descripcion;
+
+    var wa = $("footer-wa");
+    if (wa) {
+      var numero = String(DATA.numeroWhatsapp).replace(/[^0-9]/g, "");
+      wa.href = "https://wa.me/" + numero;
+    }
+
+    var email = $("footer-email");
+    if (email) {
+      if (DATA.contactoEmail) {
+        email.href = "mailto:" + DATA.contactoEmail;
+        email.textContent = DATA.contactoEmail;
+      } else {
+        email.style.display = "none";
+      }
+    }
+
+    var priv = $("footer-priv");
+    if (priv) {
+      priv.textContent = "";
+      DATA.textos.privacidad.forEach(function (linea) {
+        priv.appendChild(el("p", { text: linea }));
+      });
+    }
+
+    var year = $("footer-year");
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
+  /** Preselecciona una sucursal (desde las tarjetas de #sucursales) y baja a #reserva. */
+  function agendarSucursal(id) {
+    var s = sucursalPorId(id);
+    if (!s) return;
+    if (state.sucursal !== id) {
+      state.sucursal = id;
+      state.fecha = null;
+      state.hora = null;
+    }
+    if (state.paso === PASO_REVISION) state.paso = 1;
+    guardarEstado();
+    render();
+    var r = $("reserva");
+    if (r && r.scrollIntoView) r.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // API pública mínima: los botones "Agendar" de las tarjetas de sucursal
+  window.EstiloNavaja = { agendarSucursal: agendarSucursal, reiniciar: resetReserva };
 
   /* ============================== ARRANQUE ============================== */
 
@@ -770,7 +1112,8 @@
       step2: $("step-2"),
       step3: $("step-3"),
       step4: $("step-4"),
-      steps: [$("step-1"), $("step-2"), $("step-3"), $("step-4")],
+      step5: $("step-5"),
+      steps: [$("step-1"), $("step-2"), $("step-3"), $("step-4"), $("step-5")],
       back: $("btn-back"),
       next: $("btn-next"),
       status: $("nav-status")
@@ -784,6 +1127,12 @@
     refs.back.addEventListener("click", retroceder);
     refs.next.addEventListener("click", avanzar);
     render();
+
+    // Secciones informativas de la página
+    renderHero();
+    renderServicios();
+    renderSucursalesGrid();
+    renderFooter();
   }
 
   if (document.readyState === "loading") {

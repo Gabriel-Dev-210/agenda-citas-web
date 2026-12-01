@@ -26,7 +26,7 @@ Abrí `js/data.js` y buscá los bloques marcados con **`EDITA AQUÍ`**:
 - **Marca y contacto**: nombre, tagline, número de WhatsApp (formato internacional sin `+`, espacios ni guiones) y mensaje inicial.
 - **Imágenes**: hero y servicios (Unsplash o rutas locales).
 - **Textos**: lead del hero, servicios, sucursales, reserva, banner y footer.
-- **Sucursales**: nombre, dirección, ciudad, días y horarios de apertura (`openDays`: 0=domingo, 1=lunes… 6=sábado), duración del bloque, foto y enlace de Google Maps.
+- **Sucursales**: nombre, dirección, ciudad, días cerrados (`disponibilidad.diasCerrados`: 0=domingo, 1=lunes… 6=sábado), duración del bloque, foto y enlace de Google Maps (`mapaUrl`).
 - **Servicios**: nombre, descripción, duración y precio (en números simples: `8000`).
 
 Los precios y horarios que cambies acá se reflejan solos en la carta y en los horarios disponibles del reservador. No hace falta tocar `index.html` ni `app.js`.
@@ -45,7 +45,7 @@ y abrir `http://localhost:8080`.
 
 ## Cómo funciona la reserva
 
-1. **Sucursal** → 2. **Servicio y fecha** → 3. **Horario** → 4. **Datos + enviar**.
+1. **Sucursal** → 2. **Fecha** (calendario) → 3. **Horario** (franjas mañana/tarde/noche) → 4. **Datos** → 5. **Comprobante** y envío.
    Al confirmar se abre WhatsApp con el resumen listo (`wa.me`). Los horarios se calculan con los bloques y horarios de cada sucursal; el borrador queda guardado en `localStorage` (solo en el navegador del cliente, sin servidores).
 
 ## Publicar

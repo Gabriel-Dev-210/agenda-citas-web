@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estilo &amp; Navaja · Agenda tu cita</title>
+  <title>Estilo &amp; Navaja · Barbería · Agenda tu cita</title>
   <meta name="description" content="Agenda tu cita en Estilo &amp; Navaja barbería. Elige sucursal, fecha y horario, y confirma por WhatsApp. Sin registro ni costo.">
 
   <!-- Favicon (ruta relativa: funciona en subrutas de Cloudflare/GitHub Pages) -->
@@ -17,10 +17,10 @@
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <!-- ============ CABECERA DEL SITIO ============ -->
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="./index.html" aria-label="Estilo &amp; Navaja, inicio">
+  <!-- ============ NAVBAR SUPERIOR (sticky) ============ -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="Estilo &amp; Navaja, ir arriba">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="30" height="30" focusable="false" aria-hidden="true">
             <rect width="64" height="64" rx="16" fill="#1B3B2B"/>
@@ -34,20 +34,134 @@
         </span>
         <span class="brand__text">
           <span class="brand__name">Estilo &amp; Navaja</span>
-          <span class="brand__tag">Barbería · Citas en línea</span>
+          <span class="brand__tag">Barbería · Estilo</span>
         </span>
       </a>
-      <p class="site-header__note">Reserva en menos de 2 minutos</p>
+
+      <nav class="topbar__nav" aria-label="Navegación principal">
+        <a class="topbar__link" href="#servicios">Servicios</a>
+        <a class="topbar__link" href="#sucursales">Sucursales</a>
+        <a class="topbar__link" href="#reserva">Agendar</a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm topbar__cta" href="#reserva">Agendar cita</a>
     </div>
   </header>
 
-  <main class="page">
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow" id="hero-eyebrow">· AGENDADO RÁPIDO · CORTE CLÁSICO · BARBERÍA · ESTILO</p>
+        <h1 class="hero__title" id="hero-title">
+          <span id="hero-titulo-a">Tu corte,</span>
+          <em class="hero__accent" id="hero-titulo-b">tu manera.</em>
+        </h1>
+        <p class="hero__lead" id="hero-parrafo">
+          Elegí tu sucursal, el día y el horario que mejor te caigan. En dos minutos tenés tu turno listo, sin llamadas ni esperas.
+        </p>
+        <div class="hero__acciones">
+          <a class="btn btn--primary" href="#reserva">Agendar cita</a>
+          <a class="btn btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <ul class="hero__minis" aria-label="Por qué elegirnos">
+          <li class="hero__mini">
+            <span class="hero__mini-dot" aria-hidden="true"></span>
+            <span class="hero__mini-body">
+              <strong>Presenciales</strong>
+              <span>Carta real</span>
+            </span>
+          </li>
+          <li class="hero__mini">
+            <span class="hero__mini-dot" aria-hidden="true"></span>
+            <span class="hero__mini-body">
+              <strong>Atención</strong>
+              <span>100% personalizada</span>
+            </span>
+          </li>
+          <li class="hero__mini">
+            <span class="hero__mini-dot" aria-hidden="true"></span>
+            <span class="hero__mini-body">
+              <strong>Agenda</strong>
+              <span>Ágil y simple</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero__media">
+        <figure class="hero__photo">
+          <img id="hero-img" src="https://picsum.photos/seed/estilonavaja-hero/920/1080" alt="Interior de la barbería Estilo &amp; Navaja" loading="eager">
+          <span class="hero__rating" id="hero-rating">4.9 ★ · +2.800 cortes</span>
+          <span class="hero__status tnum" id="hero-status">Hoy abierto · 09:00–20:00</span>
+        </figure>
+        <div class="hero__exp">
+          <span class="hero__exp-label" id="hero-exp-label">LA EXPERIENCIA</span>
+          <p class="hero__exp-texto" id="hero-exp-texto">Sillón listo. Barbero listo. Vos también.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section container" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="servicios">
+
+        <div class="servicios__media">
+          <figure class="servicios__photo">
+            <img id="serv-img" src="https://picsum.photos/seed/estilonavaja-serv/720/880" alt="Detalle de barbería: herramientas y sillón" loading="lazy">
+            <span class="servicios__badge">
+              <strong id="serv-badge-titulo">5 SERVICIOS</strong>
+              <span id="serv-badge-sub">Cortos o completos</span>
+            </span>
+          </figure>
+          <div class="servicios__firma">
+            <span class="servicios__firma-label" id="serv-firma-titulo">NUESTRA FIRMA</span>
+            <p class="servicios__firma-texto" id="serv-firma-texto">El detalle está en el terminado.</p>
+          </div>
+        </div>
+
+        <div class="servicios__content">
+          <p class="eyebrow" id="serv-eyebrow">LO QUE HACEMOS</p>
+          <h2 class="section__title" id="servicios-titulo">Cada detalle, bien hecho.</h2>
+          <p class="section__sub" id="serv-sub">
+            Cinco servicios pensados para salir del sillón viéndote mejor que nunca, sin apuro y sin sorpresas en el precio.
+          </p>
+          <div class="svc-list" id="servicios-list"><!-- lo pinta js/app.js desde data.js --></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SUCURSALES ============ -->
+    <section class="section section--alt container" id="sucursales" aria-labelledby="sucursales-titulo">
+      <div class="section__head">
+        <p class="eyebrow" id="suc-eyebrow">DÓNDE ESTAMOS</p>
+        <h2 class="section__title" id="sucursales-titulo">Elegí tu sucursal.</h2>
+        <p class="section__sub" id="suc-sub">
+          Tres sedes, el mismo estándar: sillón cómodo, barbero afilado y tu reserva lista antes de salir de casa.
+        </p>
+      </div>
+      <div class="store-grid" id="sucursales-grid"><!-- lo pinta js/app.js desde data.js --></div>
+    </section>
+
+    <!-- ============ BANNER INTERMEDIO ============ -->
+    <section class="container" aria-label="Reserva rápida">
+      <div class="cta-banner">
+        <div class="cta-banner__text">
+          <span class="cta-banner__label">RESERVA RÁPIDA</span>
+          <h2 class="cta-banner__titulo">Tu próximo corte empieza aquí.</h2>
+        </div>
+        <a class="btn btn--light" href="#reserva">Agendar cita</a>
+      </div>
+    </section>
+
     <!-- ============ SECCIÓN DE RESERVA ============ -->
-    <section class="booking" aria-labelledby="booking-title">
+    <section class="booking page" id="reserva" aria-labelledby="booking-title">
 
       <!-- Encabezado centrado -->
       <div class="booking__head">
-        <h1 class="booking__title" id="booking-title">Agenda tu cita</h1>
+        <h2 class="booking__title" id="booking-title">Agenda tu cita</h2>
         <p class="booking__subtitle" id="booking-subtitle">
           Elige sucursal, día y horario. Confirmamos por WhatsApp al instante.
         </p>
@@ -91,6 +205,9 @@
         <!-- ====== PASO 4: DATOS + RESUMEN ====== -->
         <section class="step" id="step-4" hidden aria-labelledby="step-4-title"></section>
 
+        <!-- ====== PASO 5: REVISIÓN / COMPROBANTE ====== -->
+        <section class="step" id="step-5" hidden aria-labelledby="step-5-title"></section>
+
         <!-- ====== BARRA INFERIOR DE NAVEGACIÓN (sticky) ====== -->
         <div class="navbar" id="navbar">
           <button type="button" class="btn btn--ghost" id="btn-back">
@@ -107,6 +224,48 @@
       </p>
     </section>
   </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <p class="footer__name">Estilo &amp; Navaja</p>
+          <p class="footer__desc" id="footer-desc">
+            Barbería clásica con terminado moderno: cortes precisos, barba con toalla caliente y atención 100% personalizada.
+          </p>
+        </div>
+
+        <nav class="footer__col" aria-label="Explorar">
+          <h3 class="footer__titulo">EXPLORAR</h3>
+          <a class="footer__link" href="#servicios">Servicios</a>
+          <a class="footer__link" href="#sucursales">Sucursales</a>
+          <a class="footer__link" href="#reserva">Agendar</a>
+          <a class="footer__link" href="#reserva">Revisar mi cita</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Contacto">
+          <h3 class="footer__titulo">CONTACTO</h3>
+          <a class="footer__link" id="footer-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="footer__link" id="footer-email" href="#">citas@estiloynavaja.com</a>
+        </nav>
+      </div>
+
+      <!-- Mini-sección de privacidad (ancla para los enlaces legales) -->
+      <div class="footer__priv" id="privacidad">
+        <h3 class="footer__titulo">Política de privacidad</h3>
+        <div class="footer__priv-texto" id="footer-priv">
+          <p>Los datos de la reserva (nombre, teléfono, nota) se guardan únicamente en tu navegador para que puedas retomar el proceso.</p>
+          <p>No usamos servidores ni bases de datos: al confirmar, la información viaja por WhatsApp directamente a la barbería.</p>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        <p class="footer__copy">© <span id="footer-year">2026</span> Estilo &amp; Navaja</p>
+        <a class="footer__link footer__link--legal" href="#privacidad">Política de privacidad</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- Orden importante: data.js primero (datos), app.js después (lógica) -->
   <script src="./js/data.js"></script>
