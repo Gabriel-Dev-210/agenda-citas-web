@@ -32,6 +32,14 @@ var DATA = {
   contactoEmail: "citas@estiloynavaja.com", // ← pon "" para ocultar el email
 
   /* ---------------------------------------------------------------------------
+     EDITA AQUÍ — SUCURSAL DESTACADA EN EL HERO
+     La insignia "Hoy abierto · 09:00–20:00" del hero se calcula dinámicamente
+     con el horario de ESTA sucursal y el día actual, calculado en la zona
+     America/Argentina/Buenos_Aires (no depende del reloj del dispositivo).
+  --------------------------------------------------------------------------- */
+  sucursalHero: "centro",
+
+  /* ---------------------------------------------------------------------------
      EDITA AQUÍ — FOTOS
      Son URLs externas (podés usar las de tu barbería o de Unsplash).
      Si dejás una URL vacía "" la sección muestra un fondo elegante en CSS,
@@ -63,7 +71,12 @@ var DATA = {
       direccion: "Av. Santa Fe 2150, CABA",
       dias: "Lun a Sáb · 9:00 – 20:00",
       detalle: "4 sillones · 2 barberos · alta disponibilidad de mañana",
-      mapaUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Santa+Fe+2150+CABA"
+      mapaUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Santa+Fe+2150+CABA",
+      /* EDITA AQUÍ — horario estructurado: lo usa el calendario, el paso 3 y la
+         insignia del hero. diasAbierto: 0 = domingo, 1 = lunes … 6 = sábado. */
+      horario: { diasAbierto: [1, 2, 3, 4, 5, 6], desde: "09:00", hasta: "20:00" },
+      /* EDITA AQUÍ — coordenadas para "Ver mapa" (Google Maps por lat,lng). */
+      coords: { lat: -34.5884, lng: -58.4046 }
     },
     {
       id: "norte",
@@ -72,7 +85,9 @@ var DATA = {
       direccion: "Av. Cabildo 3050, Belgrano, CABA",
       dias: "Lun a Sáb · 10:00 – 19:00",
       detalle: "3 sillones · Turnos express de 30 min al mediodía",
-      mapaUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Cabildo+3050+Belgrano+CABA"
+      mapaUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Cabildo+3050+Belgrano+CABA",
+      horario: { diasAbierto: [1, 2, 3, 4, 5, 6], desde: "10:00", hasta: "19:00" },
+      coords: { lat: -34.5620, lng: -58.4560 }
     },
     {
       id: "oeste",
@@ -81,7 +96,9 @@ var DATA = {
       direccion: "Av. Rivadavia 8900, Flores, CABA",
       dias: "Mar a Dom · 9:00 – 20:00",
       detalle: "5 sillones · Atención con cita y sin espera",
-      mapaUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Rivadavia+8900+Flores+CABA"
+      mapaUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Rivadavia+8900+Flores+CABA",
+      horario: { diasAbierto: [2, 3, 4, 5, 6, 0], desde: "09:00", hasta: "20:00" },
+      coords: { lat: -34.6305, lng: -58.4800 }
     }
   ],
 
@@ -132,13 +149,16 @@ var DATA = {
   /* ---------------------------------------------------------------------------
      FRANJAS DE HORARIO (agrupación visual del paso 3)
      desde / hasta: formato "HH:MM" en 24 horas.
-     Los horarios individuales se generan cada 30 min dentro de cada franja.
-     El rango completo también define el "Hoy abierto · 09:00–20:00" del hero.
+     Regla de clasificación: MAÑANA = < 12:00 · TARDE = 12:00 a 18:59 ·
+     NOCHE = >= 19:00. Los horarios individuales se generan cada 30 min
+     dentro de cada franja.
+     La insignia "Hoy abierto · HH:MM–HH:MM" del hero ya NO usa este rango:
+     usa el horario estructurado de DATA.sucursalHero (ver arriba).
   --------------------------------------------------------------------------- */
   franjas: [
     { id: "manana", titulo: "Mañana", icono: "🌅", desde: "09:00", hasta: "12:00" },
-    { id: "tarde",  titulo: "Tarde",  icono: "☀️", desde: "12:00", hasta: "17:00" },
-    { id: "noche",  titulo: "Noche",  icono: "🌙", desde: "17:00", hasta: "20:00" }
+    { id: "tarde",  titulo: "Tarde",  icono: "☀️", desde: "12:00", hasta: "19:00" },
+    { id: "noche",  titulo: "Noche",  icono: "🌙", desde: "19:00", hasta: "20:00" }
   ],
 
   /* ---------------------------------------------------------------------------
@@ -148,6 +168,9 @@ var DATA = {
      mesesAdelante: cuántos meses puede navegar el cliente en el calendario.
      ocupacion: disponibilidad simulada y determinista.
        tasa: 0 = todo libre · 0.5 = mitad ocupada · 1 = todo ocupado.
+       CONFIRMADO: ya es determinista (hash de semilla + sucursal + fecha +
+       hora en js/app.js, sin Math.random): los mismos huecos ocupados se
+       mantienen entre recargas y visitas.
   --------------------------------------------------------------------------- */
   disponibilidad: {
     diasCerrados: [0],   // domingo cerrado
@@ -162,9 +185,9 @@ var DATA = {
      EDITA AQUÍ — TEXTOS DE LA INTERFAZ
   --------------------------------------------------------------------------- */
   textos: {
-    subtitulo: "Elige sucursal, día y horario. Confirmamos por WhatsApp al instante.",
-    pill1: "Validación de datos en el navegador",
-    pill2: "Sin registro ni costo · Envía por WhatsApp",
+    subtitulo: "Elegí sucursal, día y horario. Confirmamos por WhatsApp al instante.",
+    pill1: "Tus datos no se envían a ningún servidor",
+    pill2: "Sin registro ni costo · Enviás por WhatsApp",
 
     /* ---- HERO ---- */
     hero: {
@@ -173,7 +196,15 @@ var DATA = {
       tituloB: "tu manera.",
       parrafo: "Elegí tu sucursal, el día y el horario que mejor te caigan. En dos minutos tenés tu turno listo, sin llamadas ni esperas.",
       fotoAlt: "Interior de la barbería Estilo & Navaja",
+      /* EDITA AQUÍ con datos reales: texto de la insignia sobre la foto del hero
+         (calificación y cantidad de cortes). Se muestra tal cual. */
       rating: "4.9 ★ · +2.800 cortes",
+      /* Minis del hero (microcopy editable). Máximo 3: el HTML tiene 3 slots. */
+      minis: [
+        { titulo: "Presenciales", texto: "3 sucursales en CABA" },
+        { titulo: "Atención", texto: "Uno a uno, con tu barbero" },
+        { titulo: "Agenda", texto: "Turno listo en 2 minutos" }
+      ],
       experienciaEtiqueta: "LA EXPERIENCIA",
       experienciaTexto: "Sillón listo. Barbero listo. Vos también.",
       estadoAbierto: "Hoy abierto · {horario}",
@@ -188,6 +219,7 @@ var DATA = {
       subtitulo: "Cinco servicios pensados para salir del sillón viéndote mejor que nunca, sin apuro y sin sorpresas en el precio.",
       badgeTitulo: "5 SERVICIOS",
       badgeSub: "Cortos o completos",
+      btnReservar: "Reservar este",
       firmaTitulo: "NUESTRA FIRMA",
       firmaTexto: "El detalle está en el terminado."
     },
@@ -210,17 +242,17 @@ var DATA = {
 
     /* ---- RESERVA: AYUDA POR PASO ---- */
     ayuda: {
-      1: "Elige una sucursal para continuar",
-      2: "Selecciona un día disponible en el calendario",
-      3: "Elige un horario",
-      4: "Completa tus datos y revisa la cita",
-      5: "Revisa el comprobante y envía por WhatsApp",
+      1: "Elegí una sucursal para continuar",
+      2: "Seleccioná un día disponible en el calendario",
+      3: "Elegí un horario",
+      4: "Completá tus datos y revisá la cita",
+      5: "Revisá el comprobante y enviá por WhatsApp",
       listas: {
         1: "Todo listo para continuar",
         2: "Todo listo para continuar",
         3: "Todo listo para continuar",
-        4: "Todo listo: revisa el comprobante",
-        5: "Revisa el comprobante y envía por WhatsApp"
+        4: "Todo listo: revisá el comprobante",
+        5: "Revisá el comprobante y enviá por WhatsApp"
       }
     },
 
@@ -230,7 +262,31 @@ var DATA = {
       enviar: "Enviar por WhatsApp",
       editar: "Editar datos",
       reiniciar: "Reiniciar reserva",
+      descargarIcs: "Descargar .ics",
+      volverInicio: "Volver al inicio",
       atras: "Atrás"
+    },
+
+    /* ---- CALENDARIO: motivos y atajo al próximo día disponible ---- */
+    calendario: {
+      proximoDisponible: "Ir al próximo día disponible",
+      motivoPasado: "La fecha ya pasó",
+      motivoCerrado: "Cerrado los {dia}",
+      sinProximo: "No hay días disponibles en los próximos {meses} meses."
+    },
+
+    /* ---- PASO 3: nota de duración del servicio elegido ---- */
+    horarios: {
+      duracion: "Duración: {duracion}"
+    },
+
+    /* ---- PANTALLA DE CONFIRMACIÓN (tras enviar a WhatsApp) ---- */
+    confirmacion: {
+      eyebrow: "E&N · Cita registrada",
+      titulo: "¡Listo, {nombre}!",
+      tituloSinNombre: "¡Listo!",
+      texto: "Te abrimos WhatsApp con el resumen: tocá enviar y listo. Mientras tanto, te dejamos el comprobante y podés descargar la cita a tu calendario.",
+      nota: "La hora final la confirma la barbería al responder tu mensaje."
     },
 
     /* ---- LEYENDAS DEL CALENDARIO ---- */
@@ -276,7 +332,7 @@ var DATA = {
     privacidad: [
       "Los datos de la reserva (nombre, teléfono, nota) se guardan únicamente en tu navegador para que puedas retomar el proceso.",
       "No usamos servidores ni bases de datos: al confirmar, la información viaja por WhatsApp directamente a la barbería.",
-      "Puedes borrar todo en cualquier momento con el enlace \u201cReiniciar reserva\u201d del comprobante."
+      "Podés borrar todo en cualquier momento con el enlace \u201cReiniciar reserva\u201d del comprobante."
     ]
   }
 };
@@ -295,6 +351,9 @@ if (typeof Object.freeze === "function") {
   Object.freeze(DATA.textos.ayuda);
   Object.freeze(DATA.textos.ayuda.listas);
   Object.freeze(DATA.textos.botones);
+  Object.freeze(DATA.textos.calendario);
+  Object.freeze(DATA.textos.horarios);
+  Object.freeze(DATA.textos.confirmacion);
   Object.freeze(DATA.textos.leyenda);
   Object.freeze(DATA.textos.comprobante);
   Object.freeze(DATA.textos);

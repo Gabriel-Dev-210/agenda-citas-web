@@ -18,8 +18,19 @@
   var STEP_TITULOS = ["Sucursal", "Fecha", "Horario", "Datos"];
   var TOTAL_PASOS = 4;      // pasos visibles del stepper
   var PASO_REVISION = 5;    // vista final de comprobante
-  var MAX_PASO = 5;
-  var STORAGE_KEY = "estilo-navaja-cita-v1";
+  var PASO_CONFIRMADO = 6;  // vista "¡Listo!" tras enviar a WhatsApp
+  var MAX_PASO = 6;
+
+  /* localStorage versionado: esquema v2. Los datos de versiones previas
+     (estilo-navaja-cita-v1) se descartan al cargar. */
+  var STORAGE_KEY = "en_reserva_v2";
+  var STORAGE_VERSION = 2;
+  var STORAGE_LEGACY = "estilo-navaja-cita-v1";
+  var STORAGE_MAX_MS = 24 * 60 * 60 * 1000; // el estado guardado caduca a las 24 h
+
+  /* Todas las fechas y horas se calculan en la zona de la barbería,
+     nunca con el reloj del dispositivo (ver partesBA / hoy). */
+  var TZ = "America/Argentina/Buenos_Aires";
 
   function $(id) { return document.getElementById(id); }
 
@@ -33,6 +44,7 @@
         if (k === "class") node.className = v;
         else if (k === "text") node.textContent = v;
         else if (k === "html") node.innerHTML = v; // solo SVG fijo de confianza
+        else if (k === "click") node.addEventListener("click", v);
         else if (k.indexOf("on") === 0) node.addEventListener(k.slice(2), v);
         else node.setAttribute(k, v === true ? "" : String(v));
       });
@@ -64,9 +76,30 @@
     return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
   }
 
+  /** Partes de fecha/hora actuales en America/Argentina/Buenos_Aires,
+      calculadas con Intl (no depende del reloj del dispositivo). */
+  var _fmtBA = null;
+  function partesBA() {
+    if (!_fmtBA) {
+      _fmtBA = new Intl.DateTimeFormat("en-GB", {
+        timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      });
+    }
+    var map = {};
+    _fmtBA.formatToParts(new Date()).forEach(function (p) { map[p.type] = p.value; });
+    return map;
+  }
+
   function hoy() {
-    var d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var p = partesBA();
+    return new Date(Number(p.year), Number(p.month) - 1, Number(p.day));
+  }
+
+  /** Minutos desde medianoche "ahora", en la zona de la barbería. */
+  function minutosAhora() {
+    var p = partesBA();
+    return Number(p.hour) * 60 + Number(p.minute);
   }
 
   function esHoy(key) { return key === keyFecha(hoy()); }
@@ -134,32 +167,103 @@
 
   function horaYaPaso(fechaKey, hora) {
     if (!esHoy(fechaKey)) return false;
-    var ahora = new Date();
-    return minutos(hora) <= ahora.getHours() * 60 + ahora.getMinutes();
+    return minutos(hora) <= minutosAhora();
   }
 
-  /** ¿El día está abierto (no cerrado por semana y no pasado)? */
+  /* ---------- Horario estructurado de cada sucursal (desde data.js) ---------- */
+  var DIAS_NOMBRE_PLURAL = ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"];
+
+  /** Devuelve { diasAbierto, desde, hasta } de una sucursal, con fallback
+      global (diasCerrados + extremos de las franjas) si faltara en data.js. */
+  function horarioSucursal(sucursalId) {
+    var s = sucursalPorId(sucursalId);
+    var h = s && s.horario;
+    if (h && h.desde && h.hasta && h.diasAbierto && h.diasAbierto.length) return h;
+    var dias = [];
+    for (var i = 0; i < 7; i++) {
+      if (DATA.disponibilidad.diasCerrados.indexOf(i) === -1) dias.push(i);
+    }
+    return {
+      diasAbierto: dias,
+      desde: DATA.franjas[0] ? DATA.franjas[0].desde : "09:00",
+      hasta: DATA.franjas[DATA.franjas.length - 1] ? DATA.franjas[DATA.franjas.length - 1].hasta : "20:00"
+    };
+  }
+
+  /** Horarios posibles de las franjas, recortados al rango de la sucursal
+      (ej. Norte abre 10:00: no ofrece 09:00/09:30). */
+  function horasDeSucursal(sucursalId) {
+    var h = sucursalId ? horarioSucursal(sucursalId) : null;
+    var out = [];
+    DATA.franjas.forEach(function (f) {
+      horariosDeFranja(f).forEach(function (hora) {
+        var m = minutos(hora);
+        if (h && (m < minutos(h.desde) || m >= minutos(h.hasta))) return;
+        if (out.indexOf(hora) === -1) out.push(hora);
+      });
+    });
+    return out;
+  }
+
+  /** Motivo por el que NO se atiende ese día en esa sucursal (o null si atiende).
+      Ej.: "Cerrado los domingos". La sucursal manda sobre el cierre global. */
+  function motivoCerrado(sucursalId, fechaKey) {
+    var dow = fechaDesdeKey(fechaKey).getDay();
+    if (sucursalId) {
+      var h = horarioSucursal(sucursalId);
+      if (h.diasAbierto.indexOf(dow) !== -1) return null;
+      return DATA.textos.calendario.motivoCerrado.replace("{dia}", DIAS_NOMBRE_PLURAL[dow]);
+    }
+    if (DATA.disponibilidad.diasCerrados.indexOf(dow) !== -1) {
+      return DATA.textos.calendario.motivoCerrado.replace("{dia}", DIAS_NOMBRE_PLURAL[dow]);
+    }
+    return null;
+  }
+
+  /** ¿El día está abierto (no cerrado por semana y no pasado)?
+      Con sucursal elegida, se rige por el horario de esa sucursal. */
   function diaAbierto(fechaKey) {
     if (esPasado(fechaKey)) return false;
-    var dow = fechaDesdeKey(fechaKey).getDay();
-    return DATA.disponibilidad.diasCerrados.indexOf(dow) === -1;
+    return motivoCerrado(state.sucursal, fechaKey) === null;
   }
 
   /** ¿Queda al menos un horario libre ese día? (para el punto del calendario) */
   function diaConCupos(sucursalId, fechaKey) {
     if (!diaAbierto(fechaKey)) return false;
-    for (var i = 0; i < DATA.franjas.length; i++) {
-      var hs = horariosDeFranja(DATA.franjas[i]);
-      for (var j = 0; j < hs.length; j++) {
-        if (!estaOcupado(sucursalId, fechaKey, hs[j]) && !horaYaPaso(fechaKey, hs[j])) return true;
-      }
+    var hs = horasDeSucursal(sucursalId);
+    for (var i = 0; i < hs.length; i++) {
+      if (!estaOcupado(sucursalId, fechaKey, hs[i]) && !horaYaPaso(fechaKey, hs[i])) return true;
     }
     return false;
+  }
+
+  /** Salta al primer día hábil con cupos desde hoy (atajo del calendario). */
+  function irProximoDisponible() {
+    var d = hoy();
+    var meses = Number(DATA.disponibilidad.mesesAdelante) || 0;
+    var limite = new Date(d.getTime());
+    limite.setMonth(limite.getMonth() + meses);
+    while (d.getTime() <= limite.getTime()) {
+      var key = keyFecha(d);
+      if (diaAbierto(key) && diaConCupos(state.sucursal, key)) {
+        state.fecha = key;
+        state.hora = null;
+        state.mes = key.slice(0, 7);
+        guardarEstado();
+        renderPaso();
+        return;
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    if (refs && refs.status) {
+      refs.status.textContent = DATA.textos.calendario.sinProximo.replace("{meses}", String(meses));
+    }
   }
 
   /* ============================== ESTADO ============================== */
 
   var state = {
+    version: STORAGE_VERSION,
     paso: 1,
     sucursal: null,   // id de sucursal
     fecha: null,      // "YYYY-MM-DD"
@@ -169,39 +273,70 @@
     telefono: "",
     nota: "",
     acepta: false,
-    mes: keyFecha(hoy()).slice(0, 7) // "YYYY-MM" mes visible del calendario
+    mes: keyFecha(hoy()).slice(0, 7), // "YYYY-MM" mes visible del calendario
+    guardadoEn: 0     // timestamp de la última escritura (caducidad 24 h)
   };
 
-  /* ---------- localStorage con try/catch: nunca rompe la app ---------- */
+  /* ---------- localStorage con try/catch + fallback en memoria ---------- */
+  var memStorage = {};
+
+  function storageGet(clave) {
+    try { return window.localStorage.getItem(clave); } catch (e) {
+      return Object.prototype.hasOwnProperty.call(memStorage, clave) ? memStorage[clave] : null;
+    }
+  }
+
+  function storageSet(clave, valor) {
+    try { window.localStorage.setItem(clave, valor); } catch (e) { memStorage[clave] = valor; }
+  }
+
+  function storageRemove(clave) {
+    try { window.localStorage.removeItem(clave); } catch (e) { /* almacenamiento bloqueado */ }
+    delete memStorage[clave];
+  }
+
   function guardarEstado() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) { /* almacenamiento bloqueado o lleno: se ignora */ }
+    state.version = STORAGE_VERSION;
+    state.guardadoEn = Date.now();
+    storageSet(STORAGE_KEY, JSON.stringify(state));
   }
 
   function cargarEstado() {
+    // Descarta cualquier dato de versiones previas del esquema
+    storageRemove(STORAGE_LEGACY);
+
+    var saved = null;
     try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      var saved = JSON.parse(raw);
-      if (!saved || typeof saved !== "object") return;
+      var raw = storageGet(STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch (e) { saved = null; } // datos corruptos: estado por defecto
+
+    // Caducidad: esquema distinto o más de 24 h desde el último guardado
+    var vigente = saved && typeof saved === "object" && saved.version === STORAGE_VERSION;
+    var caducado = !vigente || !saved.guardadoEn ||
+      (Date.now() - Number(saved.guardadoEn)) > STORAGE_MAX_MS;
+    if (vigente && !caducado) {
       Object.keys(state).forEach(function (k) {
         if (saved[k] !== undefined && saved[k] !== null) state[k] = saved[k];
       });
-    } catch (e) { /* datos corruptos o almacenamiento bloqueado: estado por defecto */ }
+    }
 
     // Saneamiento: descartar selecciones que ya no son válidas
-    if (state.fecha && (!diaAbierto(state.fecha) || !state.sucursal)) {
-      state.fecha = null;
-      state.hora = null;
-    }
+    if (!sucursalPorId(state.sucursal)) state.sucursal = null;
+    if (state.fecha && !state.sucursal) { state.fecha = null; state.hora = null; }
+    if (state.fecha && esPasado(state.fecha)) { state.fecha = null; state.hora = null; }
+    if (state.fecha && !diaAbierto(state.fecha)) { state.fecha = null; state.hora = null; }
     if (state.hora && !state.fecha) state.hora = null;
+    if (state.hora && horasDeSucursal(state.sucursal).indexOf(state.hora) === -1) state.hora = null;
+    if (state.hora && horaYaPaso(state.fecha, state.hora)) state.hora = null;
+    if (state.servicio && !servicioPorId(state.servicio)) state.servicio = null;
+
     var mesActual = keyFecha(hoy()).slice(0, 7);
     if (!state.mes || state.mes < mesActual) state.mes = mesActual;
     state.paso = Math.min(Math.max(1, Number(state.paso) || 1), MAX_PASO);
 
-    // La revisión exige todo el flujo completo; si falta algo, volvemos al paso 4
-    if (state.paso === PASO_REVISION) {
+    // Revisión y confirmación exigen todo el flujo; si falta algo, volvemos al paso 4
+    if (state.paso >= PASO_REVISION) {
       var srv = servicioPorId(state.servicio);
       if (!state.sucursal || !state.fecha || !state.hora || !srv ||
           !state.nombre.trim() || !state.telefono.trim() || !state.acepta) {
@@ -218,9 +353,7 @@
 
   /** Borra TODO el estado (localStorage incluido) y vuelve al paso 1. */
   function resetReserva() {
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch (e) { /* sin problema si el almacenamiento está bloqueado */ }
+    storageRemove(STORAGE_KEY);
     state.paso = 1;
     state.sucursal = null;
     state.fecha = null;
@@ -231,10 +364,10 @@
     state.nota = "";
     state.acepta = false;
     state.mes = keyFecha(hoy()).slice(0, 7);
+    state.guardadoEn = 0;
     guardarEstado();
     render();
-    var r = $("reserva");
-    if (r && r.scrollIntoView) r.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollReserva();
   }
 
   /* ============================== LOOKUPS ============================== */
@@ -289,7 +422,10 @@
         ol.appendChild(el("li", { class: "stepper__item", "aria-current": estado === "activo" ? "step" : null }, [btn]));
       })(i);
     }
-    var progreso = state.paso >= PASO_REVISION ? 1 : (state.paso - 1) / (TOTAL_PASOS - 1);
+    /* Proporción exacta: el paso activo cuenta como completado.
+       Ej.: paso 3 de 4 → 75%. Revisión y confirmación → 100%. */
+    var pasoProgreso = Math.min(state.paso, TOTAL_PASOS);
+    var progreso = pasoProgreso / TOTAL_PASOS;
     refs.progress.style.width = (progreso * 100) + "%";
   }
 
@@ -300,39 +436,40 @@
 
     if (state.sucursal) {
       var s = sucursalPorId(state.sucursal);
-      if (s) chips.push(chip("Sucursal: " + s.nombre, function () {
+      if (s) chips.push(chip("Sucursal: " + s.nombre, "Quitar sucursal", function () {
+        state.fecha = null; state.hora = null;
         resetSelecciones(1); state.paso = 1; render();
       }));
     }
     if (state.fecha) {
-      chips.push(chip(fechaLarga(state.fecha), function () {
+      chips.push(chip(fechaLarga(state.fecha), "Quitar fecha", function () {
         state.fecha = null; state.hora = null; state.paso = 2; render();
       }));
     }
     if (state.hora) {
-      chips.push(chip("Hora: " + state.hora, function () {
+      chips.push(chip("Hora: " + state.hora, "Quitar hora", function () {
         state.hora = null; state.paso = 3; render();
       }));
     }
     if (state.servicio) {
       var srv = servicioPorId(state.servicio);
-      if (srv) chips.push(chip(srv.nombre, function () {
+      if (srv) chips.push(chip(srv.nombre, "Quitar servicio", function () {
         state.servicio = null; state.paso = 4; render();
       }));
     }
     if (!chips.length) {
-      cont.appendChild(el("p", { class: "chips__empty", text: "Aún no has elegido nada: empieza por la sucursal." }));
+      cont.appendChild(el("p", { class: "chips__empty", text: "Todavía no elegiste nada: empezá por la sucursal." }));
     } else {
       chips.forEach(function (c) { cont.appendChild(c); });
     }
 
-    function chip(texto, onQuitar) {
+    function chip(texto, etiqueta, onQuitar) {
       return el("span", { class: "chip" }, [
         el("span", { class: "chip__text", text: texto }),
         el("button", {
           type: "button",
           class: "chip__remove",
-          "aria-label": "Quitar " + texto,
+          "aria-label": etiqueta,
           click: onQuitar
         }, [el("span", { "aria-hidden": "true", text: "×" })])
       ]);
@@ -344,7 +481,7 @@
   function renderSucursal() {
     var cont = refs.step1;
     cont.textContent = "";
-    cont.appendChild(el("h2", { class: "step__title", id: "step-1-title", text: "Elige tu sucursal" }));
+    cont.appendChild(el("h2", { class: "step__title", id: "step-1-title", text: "Elegí tu sucursal" }));
 
     var grid = el("div", { class: "branch-grid", role: "radiogroup", "aria-label": "Sucursales disponibles" });
     DATA.sucursales.forEach(function (s) {
@@ -378,7 +515,7 @@
   function renderCalendario() {
     var cont = refs.step2;
     cont.textContent = "";
-    cont.appendChild(el("h2", { class: "step__title", id: "step-2-title", text: "Elige el día" }));
+    cont.appendChild(el("h2", { class: "step__title", id: "step-2-title", text: "Elegí el día" }));
 
     var partes = state.mes.split("-");
     var anio = Number(partes[0]);
@@ -430,10 +567,22 @@
         var conCupos = state.sucursal ? diaConCupos(state.sucursal, key) : false;
         var seleccionado = state.fecha === key;
 
+        // Motivo visible en title/aria-label para los días no disponibles
+        var motivo = null;
+        if (!abierto) {
+          if (esPasado(key)) motivo = DATA.textos.calendario.motivoPasado;
+          else motivo = motivoCerrado(state.sucursal, key) || "No disponible";
+        }
+        var etiquetaDia = fechaLarga(key) +
+          (abierto
+            ? (conCupos ? ", con horarios disponibles" : ", sin horarios disponibles")
+            : ", " + motivo);
+
         var btn = el("button", {
           type: "button",
           class: "cal-day tnum" + (seleccionado ? " is-selected" : "") + (!abierto ? " is-off" : "") + (conCupos ? " has-cupos" : ""),
-          "aria-label": fechaLarga(key) + (abierto ? (conCupos ? ", con horarios disponibles" : ", sin horarios disponibles") : ", no disponible"),
+          title: etiquetaDia,
+          "aria-label": etiquetaDia,
           "aria-pressed": seleccionado ? "true" : "false"
         }, [
           el("span", { class: "cal-day__num", text: String(d) }),
@@ -472,7 +621,14 @@
     ]));
 
     if (!state.sucursal) {
-      cont.appendChild(el("p", { class: "step__hint", text: "Vuelve al paso 1 y elige una sucursal para ver la disponibilidad." }));
+      cont.appendChild(el("p", { class: "step__hint", text: "Volvé al paso 1 y elegí una sucursal para ver la disponibilidad." }));
+    } else {
+      // Atajo: salta al primer día hábil con cupos desde hoy
+      cont.appendChild(el("button", {
+        type: "button",
+        class: "btn btn--ghost btn--sm cal-next",
+        click: irProximoDisponible
+      }, [document.createTextNode(DATA.textos.calendario.proximoDisponible)]));
     }
 
     function moverMes(delta) {
@@ -488,17 +644,34 @@
   function renderHorarios() {
     var cont = refs.step3;
     cont.textContent = "";
-    cont.appendChild(el("h2", { class: "step__title", id: "step-3-title", text: "Elige tu horario" }));
+    cont.appendChild(el("h2", { class: "step__title", id: "step-3-title", text: "Elegí tu horario" }));
 
     if (!state.fecha) {
-      cont.appendChild(el("p", { class: "step__hint", text: "Elige primero un día en el calendario." }));
+      cont.appendChild(el("p", { class: "step__hint", text: "Elegí primero un día en el calendario." }));
       return;
     }
 
     var totalLibres = 0;
+    var srv = servicioPorId(state.servicio);
+
+    // Duración del servicio elegido, visible mientras se elige la hora
+    if (srv) {
+      cont.appendChild(el("p", {
+        class: "step__hint tnum",
+        text: DATA.textos.horarios.duracion.replace("{duracion}", duracionTexto(srv.duracionMin))
+      }));
+    }
+
+    // Recorta las franjas al rango real de la sucursal elegida
+    var rangoSucursal = state.sucursal ? horarioSucursal(state.sucursal) : null;
 
     DATA.franjas.forEach(function (f) {
-      var horarios = horariosDeFranja(f);
+      var horarios = horariosDeFranja(f).filter(function (h) {
+        if (!rangoSucursal) return true;
+        var m = minutos(h);
+        return m >= minutos(rangoSucursal.desde) && m < minutos(rangoSucursal.hasta);
+      });
+      if (!horarios.length) return;
       var libres = 0;
       var btns = [];
       horarios.forEach(function (h) {
@@ -546,7 +719,7 @@
     cont.appendChild(el("p", { class: "legend legend--note tnum", text: leg.bloques }));
 
     if (totalLibres === 0) {
-      cont.appendChild(el("p", { class: "step__hint", text: "No queda ningún horario libre este día. Prueba otra fecha en el calendario." }));
+      cont.appendChild(el("p", { class: "step__hint", text: "No queda ningún horario libre este día. Probá otra fecha en el calendario." }));
     }
   }
 
@@ -558,7 +731,7 @@
     cont.appendChild(el("h2", { class: "step__title", id: "step-4-title", text: "Tus datos" }));
 
     var form = el("form", { class: "form", novalidate: "novalidate", id: "booking-form" });
-    form.addEventListener("submit", function (e) { e.preventDefault(); intentarEnviar(); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); avanzar(); });
 
     // --- Fila 1: nombre + teléfono (2 col) ---
     var fila1 = el("div", { class: "form__row" }, [
@@ -570,7 +743,7 @@
       campoTexto({
         id: "f-telefono", label: "WhatsApp / Teléfono", tipo: "tel", valor: state.telefono,
         placeholder: "Ej. 55 1234 5678", maxlength: 20,
-        hint: "Con lada. Ahí recibiremos la confirmación.", errorId: "err-telefono"
+        hint: "Con característica. Ahí recibimos la confirmación.", errorId: "err-telefono"
       })
     ]);
     form.appendChild(fila1);
@@ -612,7 +785,6 @@
     nota.addEventListener("input", function () {
       state.nota = nota.value;
       guardarEstado();
-      renderResumen();
     });
     notaWrap.appendChild(nota);
     form.appendChild(notaWrap);
@@ -654,7 +826,6 @@
         state[cfg.id === "f-nombre" ? "nombre" : "telefono"] = input.value;
         setError(cfg.errorId, "");
         guardarEstado();
-        renderResumen();
       });
       wrap.appendChild(input);
       if (cfg.hint) wrap.appendChild(el("p", { class: "field__hint", id: cfg.id + "-hint", text: cfg.hint }));
@@ -674,51 +845,13 @@
     }
   }
 
-  function renderResumen() {
-    var cont = $("summary");
-    if (!cont) return;
-    cont.textContent = "";
-
-    var filas = [
-      ["Sucursal", state.sucursal ? (sucursalPorId(state.sucursal) || {}).nombre || "—" : "—"],
-      ["Fecha", state.fecha ? fechaLarga(state.fecha) : "—"],
-      ["Hora", state.hora || "—"],
-      ["Servicio", (servicioPorId(state.servicio) || {}).nombre || "—"],
-      ["Nombre", state.nombre.trim() || "—"],
-      ["Teléfono", state.telefono.trim() || "—"],
-      ["Nota", state.nota.trim() || "Sin nota"]
-    ];
-
-    var dl = el("dl", { class: "summary__list" });
-    filas.forEach(function (f) {
-      dl.appendChild(el("div", { class: "summary__row" }, [
-        el("dt", { class: "summary__term", text: f[0] }),
-        el("dd", { class: "summary__desc" + (f[0] === "Hora" || f[0] === "Teléfono" ? " tnum" : ""), text: f[1] })
-      ]));
-    });
-    cont.appendChild(dl);
-  }
-
   /* ============================== PASO 5: COMPROBANTE ============================== */
 
-  function renderRevision() {
-    var cont = refs.step5;
-    cont.textContent = "";
-
-    var comp = DATA.textos.comprobante;
+  /** Filas del resumen (compartido entre el comprobante y la confirmación). */
+  function filasReserva() {
     var s = sucursalPorId(state.sucursal);
     var srv = servicioPorId(state.servicio);
-
-    // Encabezado: "E&N · Comprobante de reserva" + saludo personalizado
-    cont.appendChild(el("p", { class: "review__eyebrow", text: comp.eyebrow }));
-    var nombre = state.nombre.trim();
-    var saludo = nombre
-      ? comp.saludo.replace("{nombre}", nombre)
-      : comp.saludoSinNombre;
-    cont.appendChild(el("h2", { class: "review__title", id: "step-5-title", text: saludo }));
-
-    // Resumen / comprobante
-    var filas = [
+    return [
       ["Sucursal", (s ? s.nombre : "—"), (s ? s.direccion : "")],
       ["Servicio", srv ? srv.nombre : "—", ""],
       ["Fecha", state.fecha ? fechaLarga(state.fecha) : "—", ""],
@@ -729,9 +862,12 @@
       ["Teléfono", state.telefono.trim() || "—", ""],
       ["Nota", state.nota.trim() || "Sin nota", ""]
     ];
+  }
 
+  /** <dl> con el comprobante de la reserva. */
+  function listaReserva() {
     var dl = el("dl", { class: "summary summary--review", "aria-label": "Comprobante de la reserva" });
-    filas.forEach(function (f) {
+    filasReserva().forEach(function (f) {
       var dd = el("dd", { class: "summary__desc" + (f[0] === "Horario" || f[0] === "Duración" || f[0] === "Precio orientativo" || f[0] === "Teléfono" ? " tnum" : "") },
         [document.createTextNode(f[1])]);
       if (f[2]) {
@@ -742,17 +878,34 @@
         dd
       ]));
     });
-    cont.appendChild(dl);
+    return dl;
+  }
+
+  function renderRevision() {
+    var cont = refs.step5;
+    cont.textContent = "";
+
+    var comp = DATA.textos.comprobante;
+    var nombre = state.nombre.trim();
+    var saludo = nombre
+      ? comp.saludo.replace("{nombre}", nombre)
+      : comp.saludoSinNombre;
+    cont.appendChild(el("p", { class: "review__eyebrow", text: comp.eyebrow }));
+    cont.appendChild(el("h2", { class: "review__title", id: "step-5-title", text: saludo }));
+
+    // Resumen / comprobante
+    cont.appendChild(listaReserva());
 
     // Aviso: los datos no se guardan en ningún servidor
     cont.appendChild(el("p", { class: "review__aviso", text: comp.aviso }));
 
     // Acciones: WhatsApp (principal) · Editar datos · Reiniciar reserva
     var acciones = el("div", { class: "review__actions" });
-    acciones.appendChild(el("a", {
-      class: "btn btn--primary", href: enlaceWhatsapp(), target: "_blank", rel: "noopener",
-      text: DATA.textos.botones.enviar
-    }));
+    acciones.appendChild(el("button", {
+      type: "button",
+      class: "btn btn--primary",
+      click: enviarYConfirmar
+    }, [document.createTextNode(DATA.textos.botones.enviar)]));
     acciones.appendChild(el("button", {
       type: "button",
       class: "btn btn--ghost",
@@ -779,18 +932,18 @@
 
     var nombre = state.nombre.trim();
     if (nombre.length < 3 || !/[a-zA-ZÀ-ÿ\u00f1\u00d1]/.test(nombre)) {
-      setError("err-nombre", "Escribe tu nombre completo (mínimo 3 letras).");
+      setError("err-nombre", "Escribí tu nombre completo (mínimo 3 letras).");
       ok = false;
     } else setError("err-nombre", "");
 
     var tel = state.telefono.trim();
     if (!/^[+]?[0-9\s()\-]{8,16}$/.test(tel)) {
-      setError("err-telefono", "Escribe un teléfono válido (8 a 16 dígitos, puede incluir + y espacios).");
+      setError("err-telefono", "Escribí un teléfono válido (8 a 16 dígitos, puede incluir + y espacios).");
       ok = false;
     } else setError("err-telefono", "");
 
     if (!state.servicio) {
-      setError("err-servicio", "Elige un servicio para tu cita.");
+      setError("err-servicio", "Elegí un servicio para tu cita.");
       ok = false;
     } else setError("err-servicio", "");
 
@@ -830,13 +983,117 @@
 
   function intentarEnviar() {
     if (!validarFormulario()) {
-      refs.status.textContent = "Revisa los campos marcados en rojo.";
+      refs.status.textContent = "Revisá los campos marcados en rojo.";
       var primerError = document.querySelector(".field-error:not(:empty)");
       if (primerError) primerError.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
     }
     refs.status.textContent = "Abriendo WhatsApp…";
     window.open(enlaceWhatsapp(), "_blank", "noopener");
+  }
+
+  /** Abre WhatsApp y pasa a la pantalla de confirmación "¡Listo!". */
+  function enviarYConfirmar() {
+    intentarEnviar();
+    state.paso = PASO_CONFIRMADO;
+    guardarEstado();
+    render();
+  }
+
+  /* ---------- Pantalla de confirmación + descarga .ics (sin servidor) ---------- */
+
+  /** "2026-12-01" + "09:30" → "20261201T093000" (hora local flotante). */
+  function stampICS(fechaKey, hhmm) {
+    var p = fechaKey.split("-");
+    var hm = hhmm.split(":");
+    return p[0] + p[1] + p[2] + "T" + hm[0] + hm[1] + "00";
+  }
+
+  /** Escapa los caracteres especiales del formato iCalendar. */
+  function escaparICS(texto) {
+    return String(texto)
+      .replace(/\\/g, "\\\\")
+      .replace(/([,;])/g, "\\$1")
+      .replace(/\n/g, "\\n");
+  }
+
+  function descargarICS() {
+    var s = sucursalPorId(state.sucursal);
+    var srv = servicioPorId(state.servicio);
+    if (!s || !state.fecha || !state.hora) return;
+
+    var dur = srv ? (Number(srv.duracionMin) || 30) : 30;
+    var minFin = minutos(state.hora) + dur;
+    var horaFin = pad2(Math.floor(minFin / 60) % 24) + ":" + pad2(minFin % 60);
+    var ahoraP = partesBA();
+
+    var lineas = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Estilo y Navaja//Reserva web//ES",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:" + state.fecha + "T" + state.hora.replace(":", "") + "-" + state.sucursal + "@estiloynavaja",
+      "DTSTAMP:" + stampICS(ahoraP.year + "-" + ahoraP.month + "-" + ahoraP.day, ahoraP.hour + ":" + ahoraP.minute),
+      "DTSTART:" + stampICS(state.fecha, state.hora),
+      "DTEND:" + stampICS(state.fecha, horaFin),
+      "SUMMARY:" + escaparICS((srv ? srv.nombre + " · " : "") + DATA.marca.nombre),
+      "LOCATION:" + escaparICS(s.nombre + ", " + s.direccion),
+      "DESCRIPTION:" + escaparICS(construirMensaje()),
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+
+    try {
+      var blob = new Blob([lineas.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = el("a", { href: url, download: "reserva-estilo-navaja.ics" });
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      refs.status.textContent = "Cita descargada como .ics.";
+    } catch (e) {
+      refs.status.textContent = "No se pudo generar el archivo de calendario.";
+    }
+  }
+
+  /* ============================== PASO 6: CONFIRMACIÓN ============================== */
+
+  function renderConfirmacion() {
+    var cont = refs.step6;
+    cont.textContent = "";
+
+    var c = DATA.textos.confirmacion;
+    var nombre = state.nombre.trim();
+
+    cont.appendChild(el("p", { class: "review__eyebrow", text: c.eyebrow }));
+    cont.appendChild(el("h2", {
+      class: "review__title", id: "step-6-title",
+      text: nombre ? c.titulo.replace("{nombre}", nombre) : c.tituloSinNombre
+    }));
+    cont.appendChild(el("p", { class: "review__aviso", text: c.texto }));
+    cont.appendChild(listaReserva());
+
+    var acciones = el("div", { class: "review__actions" });
+    acciones.appendChild(el("button", {
+      type: "button",
+      class: "btn btn--primary",
+      "aria-label": "Descargar la cita como archivo de calendario (.ics)",
+      click: descargarICS
+    }, [document.createTextNode(DATA.textos.botones.descargarIcs)]));
+    acciones.appendChild(el("button", {
+      type: "button",
+      class: "btn btn--ghost",
+      click: function () {
+        resetReserva();
+        var t = $("top");
+        if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, [document.createTextNode(DATA.textos.botones.volverInicio)]));
+    cont.appendChild(acciones);
+
+    cont.appendChild(el("p", { class: "legend", text: c.nota }));
   }
 
   /* ============================== NAVEGACIÓN DEL FLUJO ============================== */
@@ -856,17 +1113,24 @@
   }
 
   function textoEstado() {
+    if (state.paso === PASO_CONFIRMADO) return "";
     var t = DATA.textos.ayuda;
     return pasoCompleto(state.paso) ? t.listas[state.paso] : t[state.paso];
   }
 
   function avanzar() {
-    if (state.paso === PASO_REVISION) { intentarEnviar(); return; }
+    if (state.paso === PASO_REVISION) { enviarYConfirmar(); return; }
     if (state.paso === TOTAL_PASOS) {
       if (!validarFormulario()) {
-        refs.status.textContent = "Revisa los campos marcados en rojo.";
+        refs.status.textContent = "Revisá los campos marcados en rojo.";
         var primerError = document.querySelector(".field-error:not(:empty)");
         if (primerError) primerError.scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+      if (!state.fecha || !state.hora) {
+        state.paso = 2;
+        guardarEstado();
+        render();
         return;
       }
       state.paso = PASO_REVISION;
@@ -898,6 +1162,7 @@
     renderHorarios();
     renderDatos();
     renderRevision();
+    renderConfirmacion();
     refs.steps.forEach(function (sec, i) {
       sec.hidden = i + 1 !== state.paso;
     });
@@ -908,6 +1173,8 @@
     renderChips();
     renderPaso();
 
+    // En la pantalla de confirmación la barra inferior no aplica
+    refs.navbar.style.display = state.paso === PASO_CONFIRMADO ? "none" : "";
     refs.back.disabled = state.paso === 1;
     var etiqueta = etiquetaBotonPrincipal();
     refs.next.textContent = "";
@@ -959,17 +1226,27 @@
       wa.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(t.whatsappMensaje);
     }
 
-    // Indicador "Hoy abierto · 09:00–20:00" según el día actual
+    // Insignia "Hoy abierto · HH:MM–HH:MM": DINÁMICA — se calcula con el día
+    // actual (zona America/Argentina/Buenos_Aires) y el horario de la
+    // sucursal destacada en el hero (DATA.sucursalHero, editable en data.js).
     var st = $("hero-status");
     if (st) {
+      var hid = sucursalPorId(DATA.sucursalHero) ? DATA.sucursalHero : DATA.sucursales[0].id;
+      var hs = horarioSucursal(hid);
       var dow = hoy().getDay();
-      var cerrado = DATA.disponibilidad.diasCerrados.indexOf(dow) !== -1;
-      var desde = DATA.franjas[0] ? DATA.franjas[0].desde : "09:00";
-      var hasta = DATA.franjas[DATA.franjas.length - 1] ? DATA.franjas[DATA.franjas.length - 1].hasta : "20:00";
-      st.textContent = cerrado
+      var cerradoHoy = hs.diasAbierto.indexOf(dow) === -1;
+      st.textContent = cerradoHoy
         ? t.estadoCerrado
-        : t.estadoAbierto.replace("{horario}", desde + "–" + hasta);
+        : t.estadoAbierto.replace("{horario}", hs.desde + "–" + hs.hasta);
     }
+
+    // Microcopy de los minis del hero (editable en data.js → textos.hero.minis)
+    (t.minis || []).forEach(function (m, i) {
+      var ti = $("hero-mini-" + (i + 1) + "-titulo");
+      var tx = $("hero-mini-" + (i + 1) + "-texto");
+      if (ti) ti.textContent = m.titulo;
+      if (tx) tx.textContent = m.texto;
+    });
   }
 
   function renderServicios() {
@@ -997,7 +1274,13 @@
         ]),
         el("div", { class: "svc-card__meta" }, [
           el("span", { class: "svc-card__precio tnum", text: formatMoney(s.precioDesde) }),
-          el("span", { class: "svc-card__dur tnum", text: duracionTexto(s.duracionMin) })
+          el("span", { class: "svc-card__dur tnum", text: duracionTexto(s.duracionMin) }),
+          el("button", {
+            type: "button",
+            class: "btn btn--ghost btn--sm svc-card__btn",
+            "aria-label": "Reservar " + s.nombre,
+            click: function () { agendarServicio(s.id); }
+          }, [document.createTextNode(t.btnReservar || "Reservar este")])
         ])
       ]));
     });
@@ -1013,7 +1296,13 @@
     DATA.sucursales.forEach(function (s) {
       var foto = (DATA.fotos.sucursales || {})[s.id] || "";
 
-      var img = el("img", { alt: "Frente de " + s.nombre, loading: "lazy" });
+      var img = el("img", {
+        alt: "Frente de " + s.nombre,
+        loading: "lazy",
+        decoding: "async",
+        width: "640",
+        height: "440"
+      });
       if (foto) img.src = foto;
       else img.style.display = "none";
 
@@ -1038,14 +1327,24 @@
         }, [document.createTextNode(t.btnAgendar)]),
         el("a", {
           class: "btn btn--ghost btn--sm",
-          href: s.mapaUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.direccion)),
+          href: urlMapaSucursal(s),
           target: "_blank",
-          rel: "noopener"
+          rel: "noopener noreferrer"
         }, [document.createTextNode(t.btnMapa)])
       ]);
 
       cont.appendChild(el("article", { class: "store-card" }, [media, body, acciones]));
     });
+  }
+
+  /** URL de Google Maps: usa las coordenadas (lat,lng) de data.js si existen;
+      si no, hace fallback al texto de la dirección. */
+  function urlMapaSucursal(s) {
+    var c = s.coords;
+    if (c && typeof c.lat === "number" && typeof c.lng === "number") {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.lat + "," + c.lng);
+    }
+    return s.mapaUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.direccion));
   }
 
   function renderFooter() {
@@ -1058,6 +1357,7 @@
     if (wa) {
       var numero = String(DATA.numeroWhatsapp).replace(/[^0-9]/g, "");
       wa.href = "https://wa.me/" + numero;
+      wa.rel = "noopener noreferrer";
     }
 
     var email = $("footer-email");
@@ -1091,15 +1391,37 @@
       state.fecha = null;
       state.hora = null;
     }
-    if (state.paso === PASO_REVISION) state.paso = 1;
+    if (state.paso >= PASO_REVISION) state.paso = 1;
     guardarEstado();
     render();
+    scrollReserva();
+  }
+
+  /** Preselecciona un servicio (desde las tarjetas de #servicios) y baja a #reserva. */
+  function agendarServicio(id) {
+    if (!servicioPorId(id)) return;
+    state.servicio = id;
+    if (state.paso >= PASO_REVISION) state.paso = TOTAL_PASOS;
+    if (!state.sucursal) state.paso = 1;
+    else if (!state.fecha || !diaAbierto(state.fecha)) state.paso = 2;
+    else if (!state.hora) state.paso = 3;
+    else if (state.paso < TOTAL_PASOS) state.paso = TOTAL_PASOS;
+    guardarEstado();
+    render();
+    scrollReserva();
+  }
+
+  function scrollReserva() {
     var r = $("reserva");
     if (r && r.scrollIntoView) r.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // API pública mínima: los botones "Agendar" de las tarjetas de sucursal
-  window.EstiloNavaja = { agendarSucursal: agendarSucursal, reiniciar: resetReserva };
+  window.EstiloNavaja = {
+    agendarSucursal: agendarSucursal,
+    agendarServicio: agendarServicio,
+    reiniciar: resetReserva
+  };
 
   /* ============================== ARRANQUE ============================== */
 
@@ -1113,10 +1435,12 @@
       step3: $("step-3"),
       step4: $("step-4"),
       step5: $("step-5"),
-      steps: [$("step-1"), $("step-2"), $("step-3"), $("step-4"), $("step-5")],
+      step6: $("step-6"),
+      steps: [$("step-1"), $("step-2"), $("step-3"), $("step-4"), $("step-5"), $("step-6")],
       back: $("btn-back"),
       next: $("btn-next"),
-      status: $("nav-status")
+      status: $("nav-status"),
+      navbar: $("navbar")
     };
 
     // Subtítulo desde data.js
@@ -1126,6 +1450,11 @@
     cargarEstado();
     refs.back.addEventListener("click", retroceder);
     refs.next.addEventListener("click", avanzar);
+
+    // "Empezar de nuevo" en la cabecera del asistente (ítem 2)
+    var empezar = $("btn-empezar-nuevo");
+    if (empezar) empezar.addEventListener("click", resetReserva);
+
     render();
 
     // Secciones informativas de la página

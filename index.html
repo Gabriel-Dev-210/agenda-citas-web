@@ -1,10 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estilo &amp; Navaja · Barbería · Agenda tu cita</title>
-  <meta name="description" content="Agenda tu cita en Estilo &amp; Navaja barbería. Elige sucursal, fecha y horario, y confirma por WhatsApp. Sin registro ni costo.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Estilo &amp; Navaja · Barbería en CABA · Agenda tu cita online</title>
+  <meta name="description" content="Agenda tu cita en Estilo &amp; Navaja, barbería con 3 sucursales en CABA. Elegí sucursal, día y horario, y confirmá por WhatsApp. Sin registro ni costo.">
+  <meta name="theme-color" content="#12291d">
+
+  <!-- Open Graph básico. og:image: agregar solo cuando exista una URL absoluta
+       (ej. dominio final de GitHub Pages); por ahora se omite a propósito. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Estilo &amp; Navaja">
+  <meta property="og:title" content="Estilo &amp; Navaja · Barbería en CABA · Agenda tu cita online">
+  <meta property="og:description" content="Agenda tu cita en Estilo &amp; Navaja, barbería con 3 sucursales en CABA. Elegí sucursal, día y horario, y confirmá por WhatsApp.">
+  <meta property="og:locale" content="es_AR">
 
   <!-- Favicon (ruta relativa: funciona en subrutas de Cloudflare/GitHub Pages) -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -63,28 +72,28 @@
         </p>
         <div class="hero__acciones">
           <a class="btn btn--primary" href="#reserva">Agendar cita</a>
-          <a class="btn btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
         <ul class="hero__minis" aria-label="Por qué elegirnos">
           <li class="hero__mini">
             <span class="hero__mini-dot" aria-hidden="true"></span>
             <span class="hero__mini-body">
-              <strong>Presenciales</strong>
-              <span>Carta real</span>
+              <strong id="hero-mini-1-titulo">Presenciales</strong>
+              <span id="hero-mini-1-texto">3 sucursales en CABA</span>
             </span>
           </li>
           <li class="hero__mini">
             <span class="hero__mini-dot" aria-hidden="true"></span>
             <span class="hero__mini-body">
-              <strong>Atención</strong>
-              <span>100% personalizada</span>
+              <strong id="hero-mini-2-titulo">Atención</strong>
+              <span id="hero-mini-2-texto">Uno a uno, con tu barbero</span>
             </span>
           </li>
           <li class="hero__mini">
             <span class="hero__mini-dot" aria-hidden="true"></span>
             <span class="hero__mini-body">
-              <strong>Agenda</strong>
-              <span>Ágil y simple</span>
+              <strong id="hero-mini-3-titulo">Agenda</strong>
+              <span id="hero-mini-3-texto">Turno listo en 2 minutos</span>
             </span>
           </li>
         </ul>
@@ -92,7 +101,7 @@
 
       <div class="hero__media">
         <figure class="hero__photo">
-          <img id="hero-img" src="https://picsum.photos/seed/estilonavaja-hero/920/1080" alt="Interior de la barbería Estilo &amp; Navaja" loading="eager">
+          <img id="hero-img" src="https://picsum.photos/seed/estilonavaja-hero/920/1080" alt="Interior de la barbería Estilo &amp; Navaja" loading="eager" decoding="async" width="920" height="1080">
           <span class="hero__rating" id="hero-rating">4.9 ★ · +2.800 cortes</span>
           <span class="hero__status tnum" id="hero-status">Hoy abierto · 09:00–20:00</span>
         </figure>
@@ -109,7 +118,7 @@
 
         <div class="servicios__media">
           <figure class="servicios__photo">
-            <img id="serv-img" src="https://picsum.photos/seed/estilonavaja-serv/720/880" alt="Detalle de barbería: herramientas y sillón" loading="lazy">
+            <img id="serv-img" src="https://picsum.photos/seed/estilonavaja-serv/720/880" alt="Detalle de barbería: herramientas y sillón" loading="lazy" decoding="async" width="720" height="880">
             <span class="servicios__badge">
               <strong id="serv-badge-titulo">5 SERVICIOS</strong>
               <span id="serv-badge-sub">Cortos o completos</span>
@@ -163,22 +172,25 @@
       <div class="booking__head">
         <h2 class="booking__title" id="booking-title">Agenda tu cita</h2>
         <p class="booking__subtitle" id="booking-subtitle">
-          Elige sucursal, día y horario. Confirmamos por WhatsApp al instante.
+          Elegí sucursal, día y horario. Confirmamos por WhatsApp al instante.
         </p>
         <ul class="pills" aria-label="Información del proceso">
           <li class="pill pill--info">
             <svg class="pill__icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
               <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1 4a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0V6Zm1 9a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" fill="currentColor"/>
             </svg>
-            Validación de datos en el navegador
+            Tus datos no se envían a ningún servidor
           </li>
           <li class="pill pill--gold">
             <svg class="pill__icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
               <path d="M10 1.6 12 7l5.6.3-4.4 3.6 1.5 5.5L10 13.2l-4.7 3.2 1.5-5.5L2.4 7.3 8 7l2-5.4Z" fill="currentColor"/>
             </svg>
-            Sin registro ni costo · Envía por WhatsApp
+            Sin registro ni costo · Enviás por WhatsApp
           </li>
         </ul>
+        <div class="booking__reset-row">
+          <button type="button" class="review__reset" id="btn-empezar-nuevo">Empezar de nuevo</button>
+        </div>
       </div>
 
       <div class="card">
@@ -208,19 +220,22 @@
         <!-- ====== PASO 5: REVISIÓN / COMPROBANTE ====== -->
         <section class="step" id="step-5" hidden aria-labelledby="step-5-title"></section>
 
+        <!-- ====== PASO 6: CONFIRMACIÓN ("¡Listo!") + descarga .ics ====== -->
+        <section class="step" id="step-6" hidden aria-labelledby="step-6-title"></section>
+
         <!-- ====== BARRA INFERIOR DE NAVEGACIÓN (sticky) ====== -->
         <div class="navbar" id="navbar">
           <button type="button" class="btn btn--ghost" id="btn-back">
             <span aria-hidden="true">&larr;</span> Atrás
           </button>
-          <p class="navbar__status" id="nav-status" role="status"></p>
+          <p class="navbar__status" id="nav-status" role="status" aria-live="polite"></p>
           <button type="button" class="btn btn--primary" id="btn-next">Continuar <span aria-hidden="true">&rarr;</span></button>
         </div>
       </div>
 
       <p class="page__foot">
-        Los datos se guardan solo en tu navegador para que puedas retomar la reserva.
-        Al enviar, la confirmación se entrega por WhatsApp.
+        Los datos se guardan solo en tu navegador para retomar la reserva.
+        Al enviar, la confirmación llega por WhatsApp.
       </p>
     </section>
   </main>
@@ -246,7 +261,7 @@
 
         <nav class="footer__col" aria-label="Contacto">
           <h3 class="footer__titulo">CONTACTO</h3>
-          <a class="footer__link" id="footer-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="footer__link" id="footer-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a class="footer__link" id="footer-email" href="#">citas@estiloynavaja.com</a>
         </nav>
       </div>
