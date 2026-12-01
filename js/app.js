@@ -737,7 +737,7 @@
       if (f[2]) {
         dd.appendChild(el("span", { class: "summary__sub", text: f[2] }));
       }
-      dl.appendChild(el("div", { class: "summary__row" }, [
+      dl.appendChild(el("div", { class: "summary__row" + (f[0] === "Precio orientativo" ? " summary__row--price" : "") }, [
         el("dt", { class: "summary__term", text: f[0] }),
         dd
       ]));
