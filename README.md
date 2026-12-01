@@ -21,12 +21,32 @@ npm run dev
 
 ## Build y despliegue
 
+### GitHub Pages (automático)
+
+Cada push a `main` ejecuta el workflow `.github/workflows/deploy.yml`, que instala dependencias, compila con `npm run build` y publica `dist/` en GitHub Pages.
+
+- URL pública: https://gabriel-dev-210.github.io/agenda-citas-web/
+- En el repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- También se puede lanzar a mano desde la pestaña **Actions** (`workflow_dispatch`).
+
+### Build local
+
 ```bash
 npm run build      # genera la carpeta dist/
-npx wrangler pages deploy dist   # despliegue manual con Wrangler
+npm run preview    # sirve dist/ en local
 ```
 
-En Cloudflare Pages también puedes conectar el repositorio de GitHub: comando de build `npm run build` y directorio de salida `dist`.
+### Cloudflare Pages (alternativa)
+
+Puedes conectar el repositorio desde Cloudflare Pages con comando de build `npm run build` y directorio de salida `dist`, o desplegar a mano con `npx wrangler pages deploy dist`.
+
+### Secrets de GitHub (opcionales)
+
+Las variables `VITE_*` se pueden definir como **Secrets** del repo (Settings → Secrets and variables → Actions): `VITE_DB_PROVIDER`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_BRAND_NAME`, `VITE_WHATSAPP_NUMBER`.
+
+**Sin secrets, la app funciona en modo mock** (los valores por defecto de la marca y el número de WhatsApp, sin guardar citas en ninguna base de datos). Un secret vacío equivale a no definirlo.
+
+Nota: las variables `VITE_*` se incrustan en el build; cualquier valor que se ponga ahí es visible en el JavaScript publicado. No guardes claves privadas en ellas.
 
 ## Variables de entorno
 

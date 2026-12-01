@@ -5,6 +5,8 @@ import react from "@vitejs/plugin-react";
 // Add `VITE_*` variables in the Cloudflare Pages dashboard (Settings → Environment variables).
 export default defineConfig({
   plugins: [react()],
+  // GitHub Pages serves the project at https://<user>.github.io/agenda-citas-web/
+  base: "/agenda-citas-web/",
   build: {
     outDir: "dist",
     sourcemap: false,

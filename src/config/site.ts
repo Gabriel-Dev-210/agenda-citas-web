@@ -16,7 +16,7 @@ export const brandTagline: string =
  * Número de WhatsApp en formato internacional, sin +, espacios ni guiones.
  * Se normaliza aquí para que ningún componente tenga que hacerlo.
  */
-export const whatsappNumber: string = (env.VITE_WHATSAPP_NUMBER ?? "18299890970").replace(
+export const whatsappNumber: string = (env.VITE_WHATSAPP_NUMBER?.trim() || "18299890970").replace(
   /[^\d]/g,
   "",
 );
