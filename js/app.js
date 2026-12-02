@@ -89,7 +89,7 @@
   };
 
   const WHATSAPP = {
-    numero: "18099890970",
+    numero: "18299890970",
     demo: false,
   };
 
