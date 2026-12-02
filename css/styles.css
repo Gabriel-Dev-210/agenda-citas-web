@@ -843,7 +843,7 @@ textarea {
 
 .cal2 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 1.125rem;
   margin-top: 0.875rem;
@@ -856,10 +856,6 @@ textarea {
 .cal2 > div > p:first-child {
   margin-bottom: 0.5rem;
   font-weight: 600;
-}
-
-.cal2 > .imgzone {
-  align-self: stretch;
 }
 
 .summary {
@@ -1375,8 +1371,7 @@ textarea {
 
   .hero__grid,
   .serv__grid,
-  .locs,
-  .cal2 {
+  .locs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
