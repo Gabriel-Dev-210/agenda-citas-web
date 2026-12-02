@@ -4,26 +4,26 @@
   // Datos del negocio: edita estas constantes para actualizar la demo.
   const SUCURSALES = [
     {
-      id: "providencia",
-      nombre: "Sucursal Providencia",
-      direccion: "Av. Providencia 1234, Providencia",
-      referencia: "A 2 cuadras del Metro Manuel Montt",
+      id: "piantini",
+      nombre: "Sucursal Piantini",
+      direccion: "Av. Abraham Lincoln #456, Piantini, Santo Domingo D.N.",
+      referencia: "A 2 cuadras de la Av. 27 de Febrero, junto a la farmacia",
       dias: "Lun · Sáb",
       horario: "10:00 – 20:00",
-      imagen: "assets/sucursal-providencia.svg",
+      imagen: "assets/sucursal-piantini.svg",
       mapaUrl:
-        "https://www.google.com/maps/search/?api=1&query=Av.+Providencia+1234%2C+Providencia%2C+Chile",
+        "https://www.google.com/maps/search/?api=1&query=Av.+Abraham+Lincoln+%23456%2C+Piantini%2C+Santo+Domingo%2C+Rep.+Dominicana",
     },
     {
-      id: "nunoa",
-      nombre: "Sucursal Ñuñoa",
-      direccion: "Calle Irarrázaval 567, Ñuñoa",
-      referencia: "Esquina con Av. América, local con letrero verde",
+      id: "gazcue",
+      nombre: "Sucursal Gazcue",
+      direccion: "Av. Independencia #789, Gazcue, Santo Domingo D.N.",
+      referencia: "Frente al Parque Independencia, local con letrero verde",
       dias: "Lun · Sáb",
       horario: "10:00 – 20:00",
-      imagen: "assets/sucursal-nunoa.svg",
+      imagen: "assets/sucursal-gazcue.svg",
       mapaUrl:
-        "https://www.google.com/maps/search/?api=1&query=Calle+Irarr%C3%A1zaval+567%2C+%C3%91u%C3%B1oa%2C+Chile",
+        "https://www.google.com/maps/search/?api=1&query=Av.+Independencia+%23789%2C+Gazcue%2C+Santo+Domingo%2C+Rep.+Dominicana",
     },
   ];
 
@@ -32,48 +32,48 @@
       id: "corte-clasico",
       nombre: "Corte clásico",
       duracionMin: 45,
-      precio: 15000,
-      moneda: "CLP",
+      precio: 800,
+      moneda: "DOP",
       imagen: "assets/servicio-corte-clasico.svg",
     },
     {
       id: "arreglo-barba",
       nombre: "Arreglo de barba",
       duracionMin: 30,
-      precio: 10000,
-      moneda: "CLP",
+      precio: 500,
+      moneda: "DOP",
       imagen: "assets/servicio-arreglo-barba.svg",
     },
     {
       id: "afeitado-navaja",
       nombre: "Afeitado a navaja",
       duracionMin: 30,
-      precio: 12000,
-      moneda: "CLP",
+      precio: 700,
+      moneda: "DOP",
       imagen: "assets/servicio-afeitado-navaja.svg",
     },
     {
       id: "corte-barba",
       nombre: "Corte + barba",
       duracionMin: 75,
-      precio: 22000,
-      moneda: "CLP",
+      precio: 1200,
+      moneda: "DOP",
       imagen: "assets/servicio-corte-barba.svg",
     },
     {
       id: "corte-infantil",
       nombre: "Corte infantil",
       duracionMin: 30,
-      precio: 10000,
-      moneda: "CLP",
+      precio: 600,
+      moneda: "DOP",
       imagen: "assets/servicio-corte-infantil.svg",
     },
     {
       id: "camuflaje-canas",
       nombre: "Camuflaje de canas",
       duracionMin: 45,
-      precio: 18000,
-      moneda: "CLP",
+      precio: 900,
+      moneda: "DOP",
       imagen: "assets/servicio-camuflaje-canas.svg",
     },
   ];
@@ -89,8 +89,8 @@
   };
 
   const WHATSAPP = {
-    numero: "56912345678",
-    demo: true,
+    numero: "18099890970",
+    demo: false,
   };
 
   const DIAS_SEMANA = ["L", "M", "X", "J", "V", "S", "D"];
@@ -176,9 +176,7 @@
 
   function formatoPrecio(servicio) {
     if (!servicio) return "—";
-    return new Intl.NumberFormat("es-CL", {
-      style: "currency",
-      currency: servicio.moneda,
+    return "RD$" + new Intl.NumberFormat("es-DO", {
       maximumFractionDigits: 0,
     }).format(servicio.precio);
   }
@@ -198,13 +196,13 @@
 
   function fechaLegible(fecha) {
     if (!fecha) return "";
-    const texto = new Intl.DateTimeFormat("es-CL", {
+    const texto = new Intl.DateTimeFormat("es-DO", {
       weekday: "long",
       day: "numeric",
       month: "long",
       year: "numeric",
     }).format(fecha);
-    return texto.charAt(0).toLocaleUpperCase("es-CL") + texto.slice(1);
+    return texto.charAt(0).toLocaleUpperCase("es-DO") + texto.slice(1);
   }
 
   function minutosDesdeHora(hora) {
@@ -391,7 +389,7 @@
     );
     const mesMostrado = new Date(anio, mes, 1);
     const mesAnteriorDeshabilitado = mesMostrado <= mesActual;
-    const nombreMes = new Intl.DateTimeFormat("es-CL", {
+    const nombreMes = new Intl.DateTimeFormat("es-DO", {
       month: "long",
       year: "numeric",
     }).format(primerDia);
@@ -412,7 +410,7 @@
     const titulo = crearElemento(
       "span",
       "cal__title",
-      nombreMes.charAt(0).toLocaleUpperCase("es-CL") + nombreMes.slice(1)
+      nombreMes.charAt(0).toLocaleUpperCase("es-DO") + nombreMes.slice(1)
     );
 
     const siguiente = crearElemento("button", "cal__nav", "›");
