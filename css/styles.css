@@ -1057,6 +1057,13 @@ textarea {
   border-color: var(--accent);
 }
 
+.slot--past,
+.slot:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .slot.on,
 .slot[aria-pressed="true"] {
   border-color: var(--accent);

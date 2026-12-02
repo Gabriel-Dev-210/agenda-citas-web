@@ -293,6 +293,7 @@
       const botones = crearElemento("div", "loc__btns");
       const agendar = crearElemento("a", "btn", "Agendar");
       agendar.href = "#agendar";
+      agendar.dataset.sucursalId = sucursal.id;
       const mapa = crearElemento("a", "btn btn--ghost", "Ver mapa");
       mapa.href = sucursal.mapaUrl;
       mapa.target = "_blank";
@@ -479,13 +480,33 @@
   }
 
   function renderizarHoras() {
+    const fechaActual = new Date();
+    const esHoy = estado.fecha === claveDeFecha(fechaActual);
+    const minutosActuales =
+      fechaActual.getHours() * 60 + fechaActual.getMinutes();
+
+    if (
+      esHoy &&
+      estado.hora &&
+      minutosDesdeHora(estado.hora) <= minutosActuales
+    ) {
+      estado.hora = null;
+      actualizarResumen();
+    }
+
     const horas = estado.fecha ? obtenerHorasDisponibles() : [];
     const botones = horas.map(function (hora) {
       const seleccionado = hora === estado.hora;
+      const pasada = esHoy && minutosDesdeHora(hora) <= minutosActuales;
       const boton = crearElemento("button", "slot", hora);
       boton.type = "button";
       boton.dataset.time = hora;
       boton.classList.toggle("on", seleccionado);
+      if (pasada) {
+        boton.disabled = true;
+        boton.setAttribute("aria-disabled", "true");
+        boton.classList.add("slot--past");
+      }
       boton.setAttribute("aria-pressed", String(seleccionado));
       return boton;
     });
@@ -718,6 +739,22 @@
     });
     actualizarResumen();
   });
+
+  if (elementos.sucursalesPublicas) {
+    elementos.sucursalesPublicas.addEventListener("click", function (evento) {
+      const enlace = evento.target.closest(".loc__btns .btn[data-sucursal-id]");
+      if (!enlace || !elementos.sucursalesPublicas.contains(enlace)) return;
+
+      evento.preventDefault();
+      estado.sucursalId = enlace.dataset.sucursalId;
+      renderizarSucursales();
+      actualizarResumen();
+      elementos.agendar.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  }
 
   elementos.servicio.addEventListener("change", function () {
     estado.servicioId = elementos.servicio.value || null;
