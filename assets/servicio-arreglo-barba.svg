@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="42" y1="17" x2="359" y2="284" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="115" y1="67" x2="254" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3EFE7"/>
+      <stop offset=".56" stop-color="#E8E2D8"/>
+      <stop offset="1" stop-color="#5C6B6D"/>
+    </linearGradient>
+    <linearGradient id="beard" x1="135" y1="151" x2="256" y2="248" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C6B6D"/>
+      <stop offset=".5" stop-color="#1E2B2E"/>
+      <stop offset="1" stop-color="#0A5450"/>
+    </linearGradient>
+    <linearGradient id="jar" x1="269" y1="183" x2="337" y2="263" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".4" stop-color="#F3EFE7"/>
+      <stop offset="1" stop-color="#0F6E6A"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(187 170 -166 183 66 40)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#F3EFE7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="45" y="234" width="313" height="52" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h400v300H0z"/>
+  <path fill="url(#light)" d="M0 0h400v300H0z"/>
+  <path fill="#1E2B2E" fill-opacity=".16" filter="url(#shadow)" d="M55 246h282v21H55z"/>
+  <path fill="#E8E2D8" d="M0 263h400v37H0z"/>
+  <path fill="#FFFFFF" d="M40 232h320v13H40z"/>
+  <path fill="#1E2B2E" d="M64 245h12v32H64zM326 245h12v32h-12z"/>
+  <path fill="#1E2B2E" d="M131 55c0-17 14-31 31-31h33c34 0 59 26 59 59v51c0 42-29 75-72 75h-16c-47 0-80-32-80-77V96c0-23 20-41 45-41Z"/>
+  <path fill="url(#skin)" d="M153 68c0-15 12-26 27-26h21c24 0 41 18 41 42v42c0 34-23 60-57 60h-4c-40 0-66-26-66-65V94c0-16 17-28 38-26Z"/>
+  <path fill="#1E2B2E" d="M153 57c7-25 27-39 52-39 28 0 48 18 52 46-24-9-50-11-74-7-11 2-20 5-30 10z"/>
+  <path fill="#FFFFFF" fill-opacity=".65" d="M158 51c9-16 23-24 42-24 8 0 16 2 22 6-20-4-42 1-64 18Z"/>
+  <path fill="#1E2B2E" d="M173 113h11v4h-11zM218 111h11v4h-11z"/>
+  <path stroke="#5C6B6D" stroke-linecap="round" stroke-width="3" d="M194 130c4 3 8 3 12 0"/>
+  <path fill="url(#beard)" d="M121 126c8 17 19 24 31 26 14 2 20-8 33-8 12 0 19 10 32 7 11-2 20-10 25-25l6 30c-6 37-30 57-69 57-39 0-64-23-70-59l12-28Z"/>
+  <path stroke="#5C6B6D" stroke-opacity=".75" stroke-width="3" d="M134 160c8 23 24 37 47 41M227 157c-7 22-20 35-40 42"/>
+  <path fill="#FFFFFF" fill-opacity=".6" d="M123 80c6-10 14-15 25-16"/>
+  <path fill="#0A5450" d="M274 192h62v56h-62z"/>
+  <path fill="url(#jar)" d="M270 186h70v62h-70z"/>
+  <path fill="#5C6B6D" d="M267 178h76v14h-76z"/>
+  <path fill="#FFFFFF" d="M274 171h62v8h-62z"/>
+  <path fill="#0F6E6A" d="M285 207h40v26h-40z"/>
+  <path fill="#FFFFFF" fill-opacity=".7" d="M278 195h10v44h-10zM276 182h16v4h-16z"/>
+  <path fill="#C0392B" d="M293 214h24v4h-24z"/>
+</svg>

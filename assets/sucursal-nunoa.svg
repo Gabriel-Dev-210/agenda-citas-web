@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="room" x1="65" y1="20" x2="701" y2="401" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="260" y1="324" x2="700" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3EFE7"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="mirror" x1="453" y1="62" x2="647" y2="282" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".54" stop-color="#F3EFE7"/>
+      <stop offset="1" stop-color="#5C6B6D"/>
+    </linearGradient>
+    <linearGradient id="upholstery" x1="266" y1="187" x2="407" y2="364" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C6B6D"/>
+      <stop offset=".44" stop-color="#1E2B2E"/>
+      <stop offset="1" stop-color="#0A5450"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="323" y1="285" x2="377" y2="405" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".42" stop-color="#E8E2D8"/>
+      <stop offset=".7" stop-color="#5C6B6D"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(235 197 -193 230 104 45)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#F3EFE7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="64" y="335" width="691" height="126" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <path fill="url(#room)" d="M0 0h800v500H0z"/>
+  <path fill="url(#light)" d="M0 0h800v500H0z"/>
+  <path fill="url(#tile)" d="M0 348h800v152H0z"/>
+  <path fill="#E8E2D8" d="M0 341h800v9H0z"/>
+  <path fill="#1E2B2E" fill-opacity=".14" filter="url(#shadow)" d="M73 379c119-38 528-50 664-3v53H76z"/>
+  <path fill="#E8E2D8" d="M66 54h218v240H66z"/>
+  <path fill="#FFFFFF" d="M75 64h201v220H75z"/>
+  <path fill="#F3EFE7" d="M85 74h181v200H85z"/>
+  <path fill="#5C6B6D" d="M47 40h257v12H47z"/>
+  <path fill="#5C6B6D" d="M91 80h169v7H91zM91 255h169v7H91z"/>
+  <path fill="#FFFFFF" d="M102 91h146v155H102z"/>
+  <path fill="#0A5450" fill-opacity=".55" d="M183 167c17-17 42-22 65-10v91H183z"/>
+  <path fill="#1E2B2E" d="M93 287h188v14H93z"/>
+  <path fill="#0A5450" d="M106 301h19v50h-19zM252 301h19v50h-19z"/>
+  <path fill="#1E2B2E" d="M442 46h223v253H442z"/>
+  <path fill="#FFFFFF" d="M453 57h201v231H453z"/>
+  <path fill="url(#mirror)" d="M463 68h181v208H463z"/>
+  <path fill="#FFFFFF" fill-opacity=".58" d="M470 75h39v188h-39z"/>
+  <path fill="#5C6B6D" d="M674 47h57v254h-57z"/>
+  <path fill="#0A5450" d="M682 57h41v231h-41z"/>
+  <path fill="#FFFFFF" fill-opacity=".3" d="M687 62h11v218h-11z"/>
+  <path fill="#1E2B2E" d="M319 82h82v9h-82z"/>
+  <path fill="#5C6B6D" d="M325 91h9v79h-9zM385 91h9v79h-9z"/>
+  <path fill="#0A5450" d="M340 105h39v53h-39z"/>
+  <path fill="#FFFFFF" fill-opacity=".45" d="M345 110h9v41h-9z"/>
+  <path fill="#1E2B2E" d="M252 197c0-14 11-25 25-25h59c14 0 25 11 25 25v49h-13l-8 56h-81l-8-56h-9v-49Z"/>
+  <path fill="url(#upholstery)" d="M259 196c0-13 10-23 23-23h47c13 0 23 10 23 23v41h-93v-41Z"/>
+  <path fill="#0A5450" d="M249 237h116v39H249z"/>
+  <path fill="#1E2B2E" d="M256 273h103v17H256z"/>
+  <path fill="url(#chrome)" d="M303 289h12v91h-12zM272 376h75v11h-75zM284 365h50v12h-50z"/>
+  <path stroke="#FFFFFF" stroke-opacity=".78" stroke-width="4" d="M269 188c8-9 15-14 25-15M258 246h93"/>
+  <path fill="#5C6B6D" d="M485 301h235v15H485z"/>
+  <path fill="#0A5450" d="M504 317h16v33h-16zM687 317h16v33h-16z"/>
+  <path fill="#FFFFFF" d="M477 293h251v9H477z"/>
+  <path fill="#5C6B6D" d="M530 270h72v23h-72z"/>
+  <path fill="#FFFFFF" fill-opacity=".42" d="M537 275h14v14h-14z"/>
+  <path fill="#1E2B2E" fill-opacity=".2" d="M0 492h800v8H0z"/>
+</svg>

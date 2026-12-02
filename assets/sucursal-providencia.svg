@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="room" x1="85" y1="28" x2="648" y2="428" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="113" y1="339" x2="535" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3EFE7"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="193" y1="61" x2="409" y2="299" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".57" stop-color="#F3EFE7"/>
+      <stop offset="1" stop-color="#5C6B6D"/>
+    </linearGradient>
+    <linearGradient id="seat" x1="478" y1="181" x2="634" y2="375" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C6B6D"/>
+      <stop offset=".45" stop-color="#1E2B2E"/>
+      <stop offset="1" stop-color="#0F6E6A"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="540" y1="292" x2="611" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#E8E2D8"/>
+      <stop offset=".76" stop-color="#5C6B6D"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(247 204 -206 250 129 62)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#F3EFE7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="52" y="329" width="694" height="131" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <path fill="url(#room)" d="M0 0h800v500H0z"/>
+  <path fill="url(#sun)" d="M0 0h800v500H0z"/>
+  <path fill="url(#wood)" d="M0 347h800v153H0z"/>
+  <path fill="#E8E2D8" d="M0 342h800v8H0z"/>
+  <path fill="#1E2B2E" fill-opacity=".14" filter="url(#shadow)" d="M83 379c123-44 541-50 642-8v62H72z"/>
+  <path fill="#5C6B6D" d="M95 48h335v260H95z"/>
+  <path fill="#FFFFFF" d="M106 59h313v238H106z"/>
+  <path fill="url(#glass)" d="M117 70h291v216H117z"/>
+  <path fill="#FFFFFF" fill-opacity=".5" d="M128 81h66v193h-66z"/>
+  <path fill="#0F6E6A" fill-opacity=".45" d="M341 174c25-26 46-31 67-19v131h-67z"/>
+  <path fill="#FFFFFF" d="M79 35h367v15H79z"/>
+  <path fill="#1E2B2E" d="M487 64h235v11H487z"/>
+  <path fill="#5C6B6D" d="M498 75h11v92h-11zM700 75h11v92h-11z"/>
+  <path fill="#C0392B" d="M527 89h155v61H527z"/>
+  <path fill="#FFFFFF" fill-opacity=".45" d="M536 97h20v45h-20z"/>
+  <path fill="#E8E2D8" d="M468 172h278v13H468z"/>
+  <path fill="#FFFFFF" d="M474 164h266v9H474z"/>
+  <path fill="#0F6E6A" d="M497 181h72v104h-72z"/>
+  <path fill="#5C6B6D" d="M580 190h61v95h-61z"/>
+  <path fill="#FFFFFF" fill-opacity=".5" d="M502 187h12v89h-12zM586 196h10v82h-10z"/>
+  <path fill="#1E2B2E" d="M472 280h291v16H472z"/>
+  <path fill="#E8E2D8" d="M488 296h10v52h-10zM733 296h10v52h-10z"/>
+  <path fill="#1E2B2E" d="M503 192c0-14 11-25 25-25h76c14 0 25 11 25 25v65h-13l-9 58H523l-8-58h-12v-65Z"/>
+  <path fill="url(#seat)" d="M510 192c0-14 11-24 25-24h51c14 0 25 10 25 24v45h-101v-45Z"/>
+  <path fill="#0F6E6A" d="M500 237h126v40H500z"/>
+  <path fill="#1E2B2E" d="M508 274h111v18H508z"/>
+  <path fill="url(#metal)" d="M553 290h13v88h-13zM516 376h89v12h-89zM532 365h57v12h-57z"/>
+  <path stroke="#FFFFFF" stroke-opacity=".8" stroke-width="4" d="M521 184c9-11 19-16 31-16M507 246h104"/>
+  <path fill="#C0392B" d="M144 301h75v12h-75z"/>
+  <path fill="#5C6B6D" d="M153 313h9v32h-9zM201 313h9v32h-9z"/>
+  <path fill="#FFFFFF" d="M139 294h86v8h-86z"/>
+  <path fill="#0F6E6A" d="M160 272h49v22h-49z"/>
+  <path fill="#FFFFFF" fill-opacity=".54" d="M165 276h12v14h-12z"/>
+  <path fill="#1E2B2E" fill-opacity=".2" d="M0 492h800v8H0z"/>
+</svg>

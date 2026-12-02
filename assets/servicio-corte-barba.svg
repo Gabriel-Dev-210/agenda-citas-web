@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="back" x1="37" y1="18" x2="355" y2="283" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="clipper" x1="111" y1="81" x2="231" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C6B6D"/>
+      <stop offset=".42" stop-color="#1E2B2E"/>
+      <stop offset="1" stop-color="#0F6E6A"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="118" y1="68" x2="225" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#E8E2D8"/>
+      <stop offset=".75" stop-color="#5C6B6D"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="scissor" x1="243" y1="110" x2="337" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".48" stop-color="#E8E2D8"/>
+      <stop offset=".75" stop-color="#5C6B6D"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(191 166 -165 190 58 38)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#F3EFE7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="45" y="221" width="317" height="58" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <path fill="url(#back)" d="M0 0h400v300H0z"/>
+  <path fill="url(#light)" d="M0 0h400v300H0z"/>
+  <path fill="#1E2B2E" fill-opacity=".16" filter="url(#shadow)" d="M56 238h286v21H56z"/>
+  <path fill="#E8E2D8" d="M0 258h400v42H0z"/>
+  <path fill="#FFFFFF" d="M37 239h326v13H37z"/>
+  <path fill="#1E2B2E" d="M58 252h13v28H58zM329 252h13v28h-13z"/>
+  <path fill="url(#clipper)" d="M119 86c0-13 10-23 23-23h53c13 0 23 10 23 23v109c0 19-15 34-34 34h-31c-19 0-34-15-34-34V86Z"/>
+  <path fill="url(#steel)" d="M112 70h96v23h-96z"/>
+  <path fill="#1E2B2E" d="M109 60h102v14H109z"/>
+  <path fill="#5C6B6D" d="M115 49h90v13h-90z"/>
+  <path fill="#FFFFFF" d="M117 46h86v7h-86z"/>
+  <path fill="#1E2B2E" d="M126 104h73v62h-73z"/>
+  <path fill="#0F6E6A" d="M132 111h61v48h-61z"/>
+  <path fill="#FFFFFF" fill-opacity=".56" d="M136 115h12v40h-12z"/>
+  <path fill="#5C6B6D" d="M151 176h11v17h-11zM171 176h11v17h-11z"/>
+  <path fill="#FFFFFF" fill-opacity=".68" d="M126 87h11v91h-11z"/>
+  <path fill="#C0392B" d="M155 204h27v11h-27z"/>
+  <path fill="url(#scissor)" d="m254 101 74 64-9 12-80-54c-7-5-8-14-3-20 4-5 12-6 18-2Z"/>
+  <path fill="url(#scissor)" d="m324 93 9 11-75 79c-6 6-15 6-20 1-6-5-6-13 0-19l86-72Z"/>
+  <circle cx="246" cy="188" r="14" fill="#1E2B2E"/>
+  <circle cx="246" cy="188" r="8" fill="#0F6E6A"/>
+  <circle cx="244" cy="186" r="3" fill="#FFFFFF"/>
+  <path stroke="#FFFFFF" stroke-linecap="round" stroke-opacity=".82" stroke-width="3" d="m251 111 57 49M321 102l-60 62"/>
+</svg>

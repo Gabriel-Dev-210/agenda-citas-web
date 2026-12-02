@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="room" x1="39" y1="16" x2="359" y2="283" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3EFE7"/>
+    </linearGradient>
+    <linearGradient id="seat" x1="141" y1="117" x2="246" y2="239" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F6E6A"/>
+      <stop offset=".54" stop-color="#0A5450"/>
+      <stop offset="1" stop-color="#1E2B2E"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="171" y1="214" x2="228" y2="276" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".48" stop-color="#E8E2D8"/>
+      <stop offset=".72" stop-color="#5C6B6D"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="toy" x1="270" y1="153" x2="332" y2="229" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".38" stop-color="#C0392B"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(196 166 -163 193 57 39)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".97"/>
+      <stop offset="1" stop-color="#F3EFE7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="45" y="226" width="312" height="54" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <path fill="url(#room)" d="M0 0h400v300H0z"/>
+  <path fill="url(#sun)" d="M0 0h400v300H0z"/>
+  <path fill="#FFFFFF" d="M42 35h100v146H42z"/>
+  <path fill="#E8E2D8" d="M49 42h86v132H49z"/>
+  <path fill="#FFFFFF" d="M56 49h71v118H56z"/>
+  <path fill="#F3EFE7" d="M61 54h61v108H61z"/>
+  <path fill="#0F6E6A" fill-opacity=".3" d="M60 119c19-20 42-21 62-4v47H60z"/>
+  <path fill="#E8E2D8" d="M0 251h400v49H0z"/>
+  <path fill="#FFFFFF" d="M40 237h320v14H40z"/>
+  <path fill="#1E2B2E" fill-opacity=".15" filter="url(#shadow)" d="M56 240h285v22H56z"/>
+  <path fill="#FFFFFF" d="M154 81h83v12h-83z"/>
+  <path fill="#1E2B2E" d="M160 92h70v38h-70z"/>
+  <path fill="url(#seat)" d="M151 128c0-13 10-23 23-23h37c13 0 23 10 23 23v47h-83v-47Z"/>
+  <path fill="#C0392B" d="M141 169h103v36H141z"/>
+  <path fill="#0A5450" d="M149 177h87v22h-87z"/>
+  <path fill="#FFFFFF" fill-opacity=".72" d="M157 133h10v32h-10zM148 174h12v25h-12z"/>
+  <path fill="#1E2B2E" d="M148 202h89v13h-89z"/>
+  <path fill="url(#chrome)" d="M185 213h15v44h-15zM156 255h74v11h-74zM166 247h54v10h-54z"/>
+  <path fill="#1E2B2E" d="M171 264h45v8h-45z"/>
+  <path fill="url(#toy)" d="M271 171c0-15 12-27 27-27s27 12 27 27v26h-54v-26Z"/>
+  <path fill="#0F6E6A" d="M265 194h66v23h-66z"/>
+  <circle cx="284" cy="169" r="4" fill="#1E2B2E"/>
+  <circle cx="312" cy="169" r="4" fill="#1E2B2E"/>
+  <path fill="#FFFFFF" d="M289 180c5 4 11 4 16 0"/>
+  <path fill="#5C6B6D" d="M278 217h10v24h-10zM307 217h10v24h-10z"/>
+  <path fill="#FFFFFF" fill-opacity=".7" d="M277 151c5-5 10-7 16-7"/>
+  <path fill="#1E2B2E" d="M265 238h67v7h-67z"/>
+</svg>

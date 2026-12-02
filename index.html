@@ -1,289 +1,412 @@
-<!DOCTYPE html>
-<html lang="es-AR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Estilo &amp; Navaja · Barbería en CABA · Agenda tu cita online</title>
-  <meta name="description" content="Agenda tu cita en Estilo &amp; Navaja, barbería con 3 sucursales en CABA. Elegí sucursal, día y horario, y confirmá por WhatsApp. Sin registro ni costo.">
-  <meta name="theme-color" content="#12291d">
-
-  <!-- Open Graph básico. og:image: agregar solo cuando exista una URL absoluta
-       (ej. dominio final de GitHub Pages); por ahora se omite a propósito. -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Estilo &amp; Navaja">
-  <meta property="og:title" content="Estilo &amp; Navaja · Barbería en CABA · Agenda tu cita online">
-  <meta property="og:description" content="Agenda tu cita en Estilo &amp; Navaja, barbería con 3 sucursales en CABA. Elegí sucursal, día y horario, y confirmá por WhatsApp.">
-  <meta property="og:locale" content="es_AR">
-
-  <!-- Favicon (ruta relativa: funciona en subrutas de Cloudflare/GitHub Pages) -->
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-
-  <!-- Tipografías: Fraunces (serif editorial) + Plus Jakarta Sans (sans), con font-display swap -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-  <!-- ============ NAVBAR SUPERIOR (sticky) ============ -->
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="brand" href="#top" aria-label="Estilo &amp; Navaja, ir arriba">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="30" height="30" focusable="false" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="#1B3B2B"/>
-            <g fill="none" stroke="#C58B2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="20" cy="45" r="6"/>
-              <circle cx="20" cy="29" r="6"/>
-              <path d="M25.2 25.2 47 8"/>
-              <path d="M25.2 41 L47 25"/>
-            </g>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Agenda tu cita en Navaja &amp; Roble. Elige entre nuestras sucursales de Providencia y Ñuñoa y confirma tu hora por WhatsApp.">
+    <meta name="theme-color" content="#FAF7F1">
+    <title>Navaja &amp; Roble | Barbería y agenda de citas</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BarberShop",
+        "name": "Navaja & Roble",
+        "description": "Barbería clásica y contemporánea. Agenda cortes, barba y afeitado en Providencia o Ñuñoa.",
+        "telephone": "+56 9 1234 5678",
+        "priceRange": "$10.000–$22.000 CLP",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday"
+          ],
+          "opens": "10:00",
+          "closes": "20:00"
+        },
+        "department": [
+          {
+            "@type": "BarberShop",
+            "name": "Navaja & Roble — Providencia",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Av. Providencia 1234",
+              "addressLocality": "Providencia",
+              "addressRegion": "Región Metropolitana",
+              "addressCountry": "CL"
+            }
+          },
+          {
+            "@type": "BarberShop",
+            "name": "Navaja & Roble — Ñuñoa",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Calle Irarrázaval 567",
+              "addressLocality": "Ñuñoa",
+              "addressRegion": "Región Metropolitana",
+              "addressCountry": "CL"
+            }
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de barbería",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Corte clásico" },
+              "price": "15000",
+              "priceCurrency": "CLP"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Arreglo de barba" },
+              "price": "10000",
+              "priceCurrency": "CLP"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Afeitado a navaja" },
+              "price": "12000",
+              "priceCurrency": "CLP"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Corte + barba" },
+              "price": "22000",
+              "priceCurrency": "CLP"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Corte infantil" },
+              "price": "10000",
+              "priceCurrency": "CLP"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Camuflaje de canas" },
+              "price": "18000",
+              "priceCurrency": "CLP"
+            }
+          ]
+        }
+      }
+    </script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="#inicio" aria-label="Navaja y Roble, inicio">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <path d="M8.5 7.5 20 19M8.5 16.5 20 5"></path>
           </svg>
-        </span>
-        <span class="brand__text">
-          <span class="brand__name">Estilo &amp; Navaja</span>
-          <span class="brand__tag">Barbería · Estilo</span>
-        </span>
-      </a>
-
-      <nav class="topbar__nav" aria-label="Navegación principal">
-        <a class="topbar__link" href="#servicios">Servicios</a>
-        <a class="topbar__link" href="#sucursales">Sucursales</a>
-        <a class="topbar__link" href="#reserva">Agendar</a>
-      </nav>
-
-      <a class="btn btn--primary btn--sm topbar__cta" href="#reserva">Agendar cita</a>
-    </div>
-  </header>
-
-  <main id="top">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero__copy">
-        <p class="eyebrow" id="hero-eyebrow">· AGENDADO RÁPIDO · CORTE CLÁSICO · BARBERÍA · ESTILO</p>
-        <h1 class="hero__title" id="hero-title">
-          <span id="hero-titulo-a">Tu corte,</span>
-          <em class="hero__accent" id="hero-titulo-b">tu manera.</em>
-        </h1>
-        <p class="hero__lead" id="hero-parrafo">
-          Elegí tu sucursal, el día y el horario que mejor te caigan. En dos minutos tenés tu turno listo, sin llamadas ni esperas.
-        </p>
-        <div class="hero__acciones">
-          <a class="btn btn--primary" href="#reserva">Agendar cita</a>
-          <a class="btn btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        </div>
-        <ul class="hero__minis" aria-label="Por qué elegirnos">
-          <li class="hero__mini">
-            <span class="hero__mini-dot" aria-hidden="true"></span>
-            <span class="hero__mini-body">
-              <strong id="hero-mini-1-titulo">Presenciales</strong>
-              <span id="hero-mini-1-texto">3 sucursales en CABA</span>
-            </span>
-          </li>
-          <li class="hero__mini">
-            <span class="hero__mini-dot" aria-hidden="true"></span>
-            <span class="hero__mini-body">
-              <strong id="hero-mini-2-titulo">Atención</strong>
-              <span id="hero-mini-2-texto">Uno a uno, con tu barbero</span>
-            </span>
-          </li>
-          <li class="hero__mini">
-            <span class="hero__mini-dot" aria-hidden="true"></span>
-            <span class="hero__mini-body">
-              <strong id="hero-mini-3-titulo">Agenda</strong>
-              <span id="hero-mini-3-texto">Turno listo en 2 minutos</span>
-            </span>
-          </li>
-        </ul>
+          <span>Navaja &amp; Roble<small>Barbería · Corte &amp; Barba</small></span>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#servicios">Servicios</a>
+          <a href="#sucursales">Sucursales</a>
+          <a href="#agendar">Agendar</a>
+        </nav>
+        <a class="btn" href="#agendar">Agendar cita</a>
       </div>
+    </header>
 
-      <div class="hero__media">
-        <figure class="hero__photo">
-          <img id="hero-img" src="https://picsum.photos/seed/estilonavaja-hero/920/1080" alt="Interior de la barbería Estilo &amp; Navaja" loading="eager" decoding="async" width="920" height="1080">
-          <span class="hero__rating" id="hero-rating">4.9 ★ · +2.800 cortes</span>
-          <span class="hero__status tnum" id="hero-status">Hoy abierto · 09:00–20:00</span>
-        </figure>
-        <div class="hero__exp">
-          <span class="hero__exp-label" id="hero-exp-label">LA EXPERIENCIA</span>
-          <p class="hero__exp-texto" id="hero-exp-texto">Sillón listo. Barbero listo. Vos también.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERVICIOS ============ -->
-    <section class="section container" id="servicios" aria-labelledby="servicios-titulo">
-      <div class="servicios">
-
-        <div class="servicios__media">
-          <figure class="servicios__photo">
-            <img id="serv-img" src="https://picsum.photos/seed/estilonavaja-serv/720/880" alt="Detalle de barbería: herramientas y sillón" loading="lazy" decoding="async" width="720" height="880">
-            <span class="servicios__badge">
-              <strong id="serv-badge-titulo">5 SERVICIOS</strong>
-              <span id="serv-badge-sub">Cortos o completos</span>
-            </span>
-          </figure>
-          <div class="servicios__firma">
-            <span class="servicios__firma-label" id="serv-firma-titulo">NUESTRA FIRMA</span>
-            <p class="servicios__firma-texto" id="serv-firma-texto">El detalle está en el terminado.</p>
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <span class="pill">Barbería clásica y contemporánea</span>
+            <h1 id="hero-title">Tu estilo en manos precisas</h1>
+            <p class="hero__who">Navaja &amp; Roble</p>
+            <p class="hero__role">Corte · Barba · Afeitado clásico</p>
+            <p class="lead">Agenda tu cita de forma rápida y sencilla. Elige la sucursal, el día y la hora, y recibe la confirmación por WhatsApp.</p>
+            <div class="hero__ctas">
+              <a class="btn" href="#agendar">Agendar cita</a>
+              <a class="btn btn--ghost" href="https://wa.me/56912345678?text=Hola%2C%20quiero%20consultar%20por%20una%20cita%20en%20Navaja%20%26%20Roble." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+            <div class="stats" aria-label="Información del negocio">
+              <div class="stat"><small>Sucursales</small><strong>2</strong></div>
+              <div class="stat"><small>Días</small><strong>Lun · Sáb</strong></div>
+              <div class="stat"><small>Agenda</small><strong>Online</strong></div>
+            </div>
+          </div>
+          <div class="hero__side">
+            <div class="hero__photo">
+              <span class="hero__badge">Navaja &amp; Roble</span>
+              <div class="imgzone">
+                <img src="assets/hero.svg" alt="Ilustración de un barbero" width="460" height="400" style="display:block;width:100%;height:auto">
+              </div>
+              <div class="hero__band">Agenda tu cita<strong>Atención con oficio y puntualidad</strong></div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="servicios__content">
-          <p class="eyebrow" id="serv-eyebrow">LO QUE HACEMOS</p>
-          <h2 class="section__title" id="servicios-titulo">Cada detalle, bien hecho.</h2>
-          <p class="section__sub" id="serv-sub">
-            Cinco servicios pensados para salir del sillón viéndote mejor que nunca, sin apuro y sin sorpresas en el precio.
-          </p>
-          <div class="svc-list" id="servicios-list"><!-- lo pinta js/app.js desde data.js --></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ SUCURSALES ============ -->
-    <section class="section section--alt container" id="sucursales" aria-labelledby="sucursales-titulo">
-      <div class="section__head">
-        <p class="eyebrow" id="suc-eyebrow">DÓNDE ESTAMOS</p>
-        <h2 class="section__title" id="sucursales-titulo">Elegí tu sucursal.</h2>
-        <p class="section__sub" id="suc-sub">
-          Tres sedes, el mismo estándar: sillón cómodo, barbero afilado y tu reserva lista antes de salir de casa.
-        </p>
-      </div>
-      <div class="store-grid" id="sucursales-grid"><!-- lo pinta js/app.js desde data.js --></div>
-    </section>
-
-    <!-- ============ BANNER INTERMEDIO ============ -->
-    <section class="container" aria-label="Reserva rápida">
-      <div class="cta-banner">
-        <div class="cta-banner__text">
-          <span class="cta-banner__label">RESERVA RÁPIDA</span>
-          <h2 class="cta-banner__titulo">Tu próximo corte empieza aquí.</h2>
-        </div>
-        <a class="btn btn--light" href="#reserva">Agendar cita</a>
-      </div>
-    </section>
-
-    <!-- ============ SECCIÓN DE RESERVA ============ -->
-    <section class="booking page" id="reserva" aria-labelledby="booking-title">
-
-      <!-- Encabezado centrado -->
-      <div class="booking__head">
-        <h2 class="booking__title" id="booking-title">Agenda tu cita</h2>
-        <p class="booking__subtitle" id="booking-subtitle">
-          Elegí sucursal, día y horario. Confirmamos por WhatsApp al instante.
-        </p>
-        <ul class="pills" aria-label="Información del proceso">
-          <li class="pill pill--info">
-            <svg class="pill__icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
-              <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1 4a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0V6Zm1 9a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" fill="currentColor"/>
-            </svg>
-            Tus datos no se envían a ningún servidor
-          </li>
-          <li class="pill pill--gold">
-            <svg class="pill__icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
-              <path d="M10 1.6 12 7l5.6.3-4.4 3.6 1.5 5.5L10 13.2l-4.7 3.2 1.5-5.5L2.4 7.3 8 7l2-5.4Z" fill="currentColor"/>
-            </svg>
-            Sin registro ni costo · Enviás por WhatsApp
-          </li>
-        </ul>
-        <div class="booking__reset-row">
-          <button type="button" class="review__reset" id="btn-empezar-nuevo">Empezar de nuevo</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <!-- Stepper: lo pinta js/app.js -->
-        <nav class="stepper-wrap" aria-label="Pasos de la reserva">
-          <ol class="stepper" id="stepper"></ol>
-          <div class="stepper-progress" aria-hidden="true">
-            <div class="stepper-progress__fill" id="stepper-progress-fill"></div>
+      <section class="section" id="servicios" aria-labelledby="servicios-title">
+        <div class="container">
+          <div class="serv__head">
+            <span class="eyebrow">Servicios</span>
+            <h2 id="servicios-title">Corte y barba con criterio</h2>
+            <p>Precios claros y tiempos reales. Eliges el servicio al agendar, sin sorpresas al pagar.</p>
           </div>
-        </nav>
-
-        <!-- Chips de resumen rápido: lo pinta js/app.js -->
-        <div class="chips" id="chips" aria-live="polite" aria-label="Selección actual"></div>
-
-        <!-- ====== PASO 1: SUCURSAL ====== -->
-        <section class="step" id="step-1" hidden aria-labelledby="step-1-title"></section>
-
-        <!-- ====== PASO 2: FECHA (CALENDARIO) ====== -->
-        <section class="step" id="step-2" hidden aria-labelledby="step-2-title"></section>
-
-        <!-- ====== PASO 3: HORARIO ====== -->
-        <section class="step" id="step-3" hidden aria-labelledby="step-3-title"></section>
-
-        <!-- ====== PASO 4: DATOS + RESUMEN ====== -->
-        <section class="step" id="step-4" hidden aria-labelledby="step-4-title"></section>
-
-        <!-- ====== PASO 5: REVISIÓN / COMPROBANTE ====== -->
-        <section class="step" id="step-5" hidden aria-labelledby="step-5-title"></section>
-
-        <!-- ====== PASO 6: CONFIRMACIÓN ("¡Listo!") + descarga .ics ====== -->
-        <section class="step" id="step-6" hidden aria-labelledby="step-6-title"></section>
-
-        <!-- ====== BARRA INFERIOR DE NAVEGACIÓN (sticky) ====== -->
-        <div class="navbar" id="navbar">
-          <button type="button" class="btn btn--ghost" id="btn-back">
-            <span aria-hidden="true">&larr;</span> Atrás
-          </button>
-          <p class="navbar__status" id="nav-status" role="status" aria-live="polite"></p>
-          <button type="button" class="btn btn--primary" id="btn-next">Continuar <span aria-hidden="true">&rarr;</span></button>
+          <div class="serv__grid" id="servicios-publicos">
+            <article class="serv-card">
+              <img class="serv-card__img" src="assets/servicio-corte-clasico.svg" width="400" height="300" alt="Servicio de corte clásico en barbería" loading="lazy">
+              <div class="serv-card__body">
+                <h3>Corte clásico</h3>
+                <p>Duración: 45 min</p>
+                <p>Precio: $15.000</p>
+              </div>
+            </article>
+            <article class="serv-card">
+              <img class="serv-card__img" src="assets/servicio-arreglo-barba.svg" width="400" height="300" alt="Servicio de arreglo y perfilado de barba" loading="lazy">
+              <div class="serv-card__body">
+                <h3>Arreglo de barba</h3>
+                <p>Duración: 30 min</p>
+                <p>Precio: $10.000</p>
+              </div>
+            </article>
+            <article class="serv-card">
+              <img class="serv-card__img" src="assets/servicio-afeitado-navaja.svg" width="400" height="300" alt="Afeitado clásico realizado con navaja" loading="lazy">
+              <div class="serv-card__body">
+                <h3>Afeitado a navaja</h3>
+                <p>Duración: 30 min</p>
+                <p>Precio: $12.000</p>
+              </div>
+            </article>
+            <article class="serv-card">
+              <img class="serv-card__img" src="assets/servicio-corte-barba.svg" width="400" height="300" alt="Servicio combinado de corte de cabello y arreglo de barba" loading="lazy">
+              <div class="serv-card__body">
+                <h3>Corte + barba</h3>
+                <p>Duración: 75 min</p>
+                <p>Precio: $22.000</p>
+              </div>
+            </article>
+            <article class="serv-card">
+              <img class="serv-card__img" src="assets/servicio-corte-infantil.svg" width="400" height="300" alt="Servicio de corte de cabello infantil" loading="lazy">
+              <div class="serv-card__body">
+                <h3>Corte infantil</h3>
+                <p>Duración: 30 min</p>
+                <p>Precio: $10.000</p>
+              </div>
+            </article>
+            <article class="serv-card">
+              <img class="serv-card__img" src="assets/servicio-camuflaje-canas.svg" width="400" height="300" alt="Servicio de camuflaje de canas en el cabello" loading="lazy">
+              <div class="serv-card__body">
+                <h3>Camuflaje de canas</h3>
+                <p>Duración: 45 min</p>
+                <p>Precio: $18.000</p>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <p class="page__foot">
-        Los datos se guardan solo en tu navegador para retomar la reserva.
-        Al enviar, la confirmación llega por WhatsApp.
-      </p>
-    </section>
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <p class="footer__name">Estilo &amp; Navaja</p>
-          <p class="footer__desc" id="footer-desc">
-            Barbería clásica con terminado moderno: cortes precisos, barba con toalla caliente y atención 100% personalizada.
-          </p>
+      <section class="section" id="sucursales" aria-labelledby="sucursales-title">
+        <div class="container">
+          <div class="loc__head">
+            <span class="eyebrow">Ubicaciones y horarios</span>
+            <h2 id="sucursales-title">Elige la sucursal que más te convenga</h2>
+            <p>Dos locales, el mismo criterio y los mismos precios.</p>
+          </div>
+          <div class="locs">
+            <article class="loc">
+              <div class="loc__map">
+                <span class="loc__badge">Lun · Sáb</span>
+                <div class="imgzone">
+                  <img class="loc__img" src="assets/sucursal-providencia.svg" width="800" height="500" alt="Interior de la barbería Navaja &amp; Roble en Providencia" loading="lazy">
+                </div>
+                <h3 class="loc__name">Sucursal Providencia</h3>
+              </div>
+              <div class="loc__body">
+                <p>Av. Providencia 1234, Providencia — a 2 cuadras del Metro Manuel Montt.</p>
+                <div class="loc__mini">
+                  <div class="loc__box"><small>Días</small><b>Lun · Sáb</b></div>
+                  <div class="loc__box"><small>Horario</small><b>10:00 – 20:00</b></div>
+                </div>
+                <div class="loc__btns">
+                  <a class="btn" href="#agendar">Agendar</a>
+                  <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Providencia+1234%2C+Providencia%2C+Chile" target="_blank" rel="noopener noreferrer">Ver mapa</a>
+                </div>
+              </div>
+            </article>
+            <article class="loc">
+              <div class="loc__map">
+                <span class="loc__badge">Lun · Sáb</span>
+                <div class="imgzone">
+                  <img class="loc__img" src="assets/sucursal-nunoa.svg" width="800" height="500" alt="Interior de la barbería Navaja &amp; Roble en Ñuñoa" loading="lazy">
+                </div>
+                <h3 class="loc__name">Sucursal Ñuñoa</h3>
+              </div>
+              <div class="loc__body">
+                <p>Calle Irarrázaval 567, Ñuñoa — esquina con Av. América, local con letrero verde.</p>
+                <div class="loc__mini">
+                  <div class="loc__box"><small>Días</small><b>Lun · Sáb</b></div>
+                  <div class="loc__box"><small>Horario</small><b>10:00 – 20:00</b></div>
+                </div>
+                <div class="loc__btns">
+                  <a class="btn" href="#agendar">Agendar</a>
+                  <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Irarr%C3%A1zaval+567%2C+%C3%91u%C3%B1oa%2C+Chile" target="_blank" rel="noopener noreferrer">Ver mapa</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
+      </section>
 
-        <nav class="footer__col" aria-label="Explorar">
-          <h3 class="footer__titulo">EXPLORAR</h3>
-          <a class="footer__link" href="#servicios">Servicios</a>
-          <a class="footer__link" href="#sucursales">Sucursales</a>
-          <a class="footer__link" href="#reserva">Agendar</a>
-          <a class="footer__link" href="#reserva">Revisar mi cita</a>
-        </nav>
-
-        <nav class="footer__col" aria-label="Contacto">
-          <h3 class="footer__titulo">CONTACTO</h3>
-          <a class="footer__link" id="footer-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a class="footer__link" id="footer-email" href="#">citas@estiloynavaja.com</a>
-        </nav>
-      </div>
-
-      <!-- Mini-sección de privacidad (ancla para los enlaces legales) -->
-      <div class="footer__priv" id="privacidad">
-        <h3 class="footer__titulo">Política de privacidad</h3>
-        <div class="footer__priv-texto" id="footer-priv">
-          <p>Los datos de la reserva (nombre, teléfono, nota) se guardan únicamente en tu navegador para que puedas retomar el proceso.</p>
-          <p>No usamos servidores ni bases de datos: al confirmar, la información viaja por WhatsApp directamente a la barbería.</p>
+      <section class="section--tight" aria-label="Agenda online">
+        <div class="container">
+          <div class="banner">
+            <small>Agenda online</small>
+            <h2>Solicita tu cita de forma rápida</h2>
+            <p>Elige la sucursal, el servicio, el día y la hora. Confirmas por WhatsApp en un minuto.</p>
+            <a class="btn btn--ghost" href="#agendar">Agendar cita</a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="footer__bar">
-        <p class="footer__copy">© <span id="footer-year">2026</span> Estilo &amp; Navaja</p>
-        <a class="footer__link footer__link--legal" href="#privacidad">Política de privacidad</a>
-      </div>
-    </div>
-  </footer>
+      <section class="section" id="agendar" aria-labelledby="agendar-title">
+        <div class="container">
+          <div class="booking__head">
+            <span class="eyebrow">Navaja &amp; Roble</span>
+            <h2 id="agendar-title">Agenda tu cita</h2>
+            <p>Selecciona la sucursal, el servicio, el día y completa tus datos.</p>
+          </div>
 
-  <!-- Orden importante: data.js primero (datos), app.js después (lógica) -->
-  <script src="./js/data.js"></script>
-  <script src="./js/app.js"></script>
-</body>
+          <form class="booking" id="booking-form">
+            <div class="booking__progress" id="booking-progress" role="progressbar" aria-label="Progreso de la reserva" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+              <i class="on"></i><i></i><i></i><i></i>
+            </div>
+            <div class="booking__body">
+              <fieldset class="view" data-v="1" aria-labelledby="booking-step-branch">
+                <h3 id="booking-step-branch">Elige tu sucursal</h3>
+                <p>Todas trabajan con los mismos servicios, precios y horarios.</p>
+                <div id="sucursales-pick" role="group" aria-label="Sucursales disponibles">
+                  <button class="opt on" type="button" aria-pressed="true">
+                    <div><b>Sucursal Providencia</b><p>Av. Providencia 1234 · Metro Manuel Montt</p></div>
+                    <span class="opt__badge">Lun · Sáb<br>10:00 – 20:00</span>
+                  </button>
+                  <button class="opt" type="button" aria-pressed="false">
+                    <div><b>Sucursal Ñuñoa</b><p>Calle Irarrázaval 567 · Esq. Av. América</p></div>
+                    <span class="opt__badge">Lun · Sáb<br>10:00 – 20:00</span>
+                  </button>
+                </div>
+                <div class="booking__foot">
+                  <span></span>
+                  <button class="btn" type="button" data-go="2">Continuar</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="view" data-v="2" aria-labelledby="booking-step-service" hidden>
+                <h3 id="booking-step-service">Servicio y día</h3>
+                <p>Atendemos de lunes a sábado; los domingos el local está cerrado.</p>
+                <label for="servicio">Servicio</label>
+                <select id="servicio" name="servicio" aria-describedby="servicio-error">
+                  <option value="corte-clasico">Corte clásico — $15.000 · 45 min</option>
+                  <option value="arreglo-barba">Arreglo de barba — $10.000 · 30 min</option>
+                  <option value="afeitado-navaja">Afeitado a navaja — $12.000 · 30 min</option>
+                  <option value="corte-barba">Corte + barba — $22.000 · 75 min</option>
+                  <option value="corte-infantil">Corte infantil — $10.000 · 30 min</option>
+                  <option value="camuflaje-canas">Camuflaje de canas — $18.000 · 45 min</option>
+                </select>
+                <p class="field__error" id="servicio-error" aria-live="polite" aria-atomic="true"></p>
+                <div class="cal2">
+                  <div>
+                    <p id="calendar-label">Día</p>
+                    <div class="cal" id="cal" aria-labelledby="calendar-label"></div>
+                    <p class="field__error" id="fecha-error" aria-live="polite" aria-atomic="true"></p>
+                  </div>
+                  <div class="imgzone">
+                    <svg viewBox="0 0 300 300" role="img" aria-label="Ilustración de un barbero">
+                      <rect width="300" height="300" fill="#F3EFE7"></rect>
+                      <rect x="10" y="10" width="280" height="280" rx="10" fill="none" stroke="#E8E2D8" stroke-width="1.5" stroke-dasharray="6 6"></rect>
+                      <g stroke="#0F6E6A" stroke-width="2.5" fill="none" stroke-linecap="round">
+                        <circle cx="150" cy="120" r="34"></circle>
+                        <path d="M104 250v-24q0-46 46-46t46 46v24"></path>
+                      </g>
+                      <text x="150" y="278" text-anchor="middle" fill="#5C6B6D" font-size="11" font-family="sans-serif">Atención personalizada</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="booking__foot">
+                  <button class="btn btn--ghost" type="button" data-go="1">Volver</button>
+                  <button class="btn" type="button" data-go="3">Continuar</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="view" data-v="3" aria-labelledby="booking-step-time" hidden>
+                <h3 id="booking-step-time">Elige la hora</h3>
+                <p>Las horas se muestran en bloques de 30 minutos, según el día elegido.</p>
+                <div class="slots" id="slots" role="group" aria-label="Horas disponibles"></div>
+                <p class="slots__empty" hidden>No hay horas disponibles para este día. Elige otra fecha.</p>
+                <p class="field__error" id="hora-error" aria-live="polite" aria-atomic="true"></p>
+                <div class="booking__foot">
+                  <button class="btn btn--ghost" type="button" data-go="2">Volver</button>
+                  <button class="btn" type="button" data-go="4">Continuar</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="view" data-v="4" aria-labelledby="booking-step-details" hidden>
+                <h3 id="booking-step-details">Tus datos</h3>
+                <p>Solo lo necesario para recibirte y contactarte si algo cambia.</p>
+                <div class="summary" id="resumen" aria-live="polite" aria-atomic="true">
+                  <dl>
+                    <dt>Sucursal</dt><dd data-summary="sucursal">Elige una sucursal</dd>
+                    <dt>Servicio</dt><dd data-summary="servicio">Elige un servicio</dd>
+                    <dt>Fecha y hora</dt><dd data-summary="fecha-hora">Elige un día y una hora</dd>
+                    <dt>Total</dt><dd data-summary="total">—</dd>
+                  </dl>
+                </div>
+                <fieldset class="booking__details" aria-labelledby="contact-details-title">
+                  <legend id="contact-details-title">Datos de contacto</legend>
+                  <label for="nombre">Nombre</label>
+                  <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Gabriel Pérez" required aria-describedby="nombre-error">
+                  <p class="field__error" id="nombre-error" aria-live="polite" aria-atomic="true"></p>
+
+                  <label for="telefono">WhatsApp / Teléfono</label>
+                  <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej. +56 9 1234 5678" required aria-describedby="telefono-error">
+                  <p class="field__error" id="telefono-error" aria-live="polite" aria-atomic="true"></p>
+
+                  <label for="observacion">Observación <span>(opcional)</span></label>
+                  <textarea id="observacion" name="observacion" placeholder="Ej. degradado medio, con barba perfilada…"></textarea>
+                </fieldset>
+                <div class="consent">
+                  <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                  <label for="consent">Acepto que mis datos sean usados únicamente para gestionar mi solicitud de cita.</label>
+                </div>
+                <p class="field__error" id="consent-error" aria-live="polite" aria-atomic="true"></p>
+                <div class="booking__foot">
+                  <button class="btn btn--ghost" type="button" data-go="3">Volver</button>
+                  <button class="btn" id="btn-wa" type="button">Agendar por WhatsApp</button>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <noscript id="nojs-fallback" class="nojs-note">
+            <p>El calendario y la selección automática requieren JavaScript. Puedes consultar disponibilidad y solicitar una cita directamente por WhatsApp.</p>
+            <a class="btn" href="https://wa.me/56912345678?text=Hola%2C%20quiero%20solicitar%20una%20cita%20en%20Navaja%20%26%20Roble.%20Por%20favor%2C%20ind%C3%ADquenme%20la%20disponibilidad%20en%20Providencia%20o%20%C3%91u%C3%B1oa." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          </noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© 2026 Navaja &amp; Roble · Barbería</p>
+        <p><a href="tel:+56912345678">+56 9 1234 5678</a> · <a href="mailto:hola@navajaroble.cl">hola@navajaroble.cl</a></p>
+        <a href="https://wa.me/56912345678" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </footer>
+  </body>
 </html>

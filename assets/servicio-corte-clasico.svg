@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="47" y1="20" x2="351" y2="284" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="shelf" x1="63" y1="209" x2="335" y2="278" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3EFE7"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="146" y1="103" x2="261" y2="193" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".42" stop-color="#E8E2D8"/>
+      <stop offset=".67" stop-color="#5C6B6D"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="comb" x1="103" y1="123" x2="295" y2="174" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C6B6D"/>
+      <stop offset=".48" stop-color="#1E2B2E"/>
+      <stop offset="1" stop-color="#0A5450"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(184 164 -164 184 69 37)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#F3EFE7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="52" y="183" width="302" height="89" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <path fill="url(#backdrop)" d="M0 0h400v300H0z"/>
+  <path fill="url(#glow)" d="M0 0h400v300H0z"/>
+  <path fill="#1E2B2E" fill-opacity=".15" filter="url(#shadow)" d="M60 207h280v43H60z"/>
+  <path fill="#5C6B6D" d="M43 213h314v15H43z"/>
+  <path fill="url(#shelf)" d="M36 226h328v24H36z"/>
+  <path fill="#1E2B2E" d="M65 250h13v30H65zM322 250h13v30h-13z"/>
+  <path fill="#FFFFFF" d="M33 208h334v8H33z"/>
+  <path fill="url(#steel)" d="M125 94c-16-13-38-11-48 4-10 15-5 36 11 47l81 57 13-16-63-76c-8-9-6-20 6-16Z"/>
+  <path fill="url(#steel)" d="M276 91c15-13 37-8 45 8 8 17 1 36-16 46l-87 51-11-18 71-71c8-8 8-19-2-16Z"/>
+  <path fill="#FFFFFF" fill-opacity=".8" d="M92 101c7-8 17-10 25-5l58 74-8 7-62-61c-7-7-14-10-13-15ZM295 101c-8-7-18-8-26-2l-66 69 8 8 68-56c8-6 15-8 16-19Z"/>
+  <circle cx="191" cy="190" r="15" fill="#1E2B2E"/>
+  <circle cx="191" cy="190" r="9" fill="#0F6E6A"/>
+  <circle cx="188" cy="187" r="3" fill="#FFFFFF"/>
+  <path fill="url(#comb)" d="m93 134 205-17 2 17-205 25z"/>
+  <path fill="#1E2B2E" d="m101 153 4 22 4-1-2-22zM118 151l3 22 4-1-2-22zM135 149l3 22 4-1-2-22zM152 147l3 22 4-1-2-22zM169 146l3 22 4-1-2-22zM186 144l3 22 4-1-2-22zM203 142l3 22 4-1-2-22zM220 141l3 22 4-1-2-22zM237 139l3 22 4-1-2-22zM254 137l3 22 4-1-2-22zM271 135l3 22 4-1-2-22z"/>
+  <path stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3" d="m87 121 99 68M313 117l-106 72"/>
+  <path fill="#C0392B" d="M333 190h13v18h-13z"/>
+  <path fill="#5C6B6D" d="M331 182h17v8h-17z"/>
+</svg>
